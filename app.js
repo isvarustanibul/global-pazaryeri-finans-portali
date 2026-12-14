@@ -47,6 +47,24 @@ function seed(){
   save();
 }
 
+var TEKLIF_UCRETLERI = [200,300,400,500,600,700,800,900,1000,1100,1200,1300,1500,1600,1700,2000,2200,2400,2600,2800,3000,3200,3500,3700,3900];
+var BUYUK_TIPLER = ["villa","rezidans","kÖŞk","kosk","otel","motel","fabrika","okul","hastane","resmi kurum","resmi bina"];
+function buyukIsMi(t){ var s = String(t||"").toLowerCase(); for(var i=0;i<BUYUK_TIPLER.length;i++){ if(s.indexOf(BUYUK_TIPLER[i]) >= 0) return true; } return false; }
+function teklifUcreti(job){
+  if(!job) return TEKLIF_UCRETLERI[0];
+  if(job.teklifUcreti) return Number(job.teklifUcreti) || TEKLIF_UCRETLERI[0];
+  if(buyukIsMi(job.buildingType)) return 5000;
+  var m2 = Number(job.m2) || 0, idx;
+  if(m2 > 0){ idx = Math.floor((m2 - 1) / 50); } else { idx = Math.floor((Number(job.budget) || 0) / 25000); }
+  if(isNaN(idx) || idx < 0) idx = 0;
+  if(idx > TEKLIF_UCRETLERI.length - 1) idx = TEKLIF_UCRETLERI.length - 1;
+  return TEKLIF_UCRETLERI[idx];
+}
+function ustaBakiye(){
+  var me = (session && session.role === "usta") ? ustalar.find(function(x){ return x.id === session.userId; }) : null;
+  return me ? (Number(me.kredi) || 0) : 0;
+}
+
 function jobCard(job){
   var canBid = session && session.role === "usta";
   var badge = '<span class="px-2 py-0.5 rounded-lg bg-orange-100 dark:bg-orange-950/50 text-orange-600 text-[10px] font-black uppercase">' + esc(CAT_LABEL[job.category] || job.category || "Hizmet") + '</span>';
@@ -62,6 +80,7 @@ function jobCard(job){
     + '<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">'
     + '<span class="text-xs font-bold text-slate-500 flex items-center gap-1"><i class="fa-solid fa-location-dot text-orange-500"></i> ' + esc(job.district || "-") + '</span>'
     + '<span class="text-sm font-black text-emerald-600">' + fmt(job.budget) + '</span></div>'
+    + '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span><i class="fa-solid fa-receipt text-orange-500"></i> Teklif Ucreti</span><span class="text-orange-600">' + fmt(teklifUcreti(job)) + '</span></div>'
     + action + '</div>';
 }
 
@@ -134,6 +153,7 @@ function submitNewJob(e){
   if(!session || session.role !== "isveren"){ toast("Giris Gerekli","Ilan vermek icin isveren olarak giris yapin."); location.hash = "#giris"; return; }
   var me = isverenler.find(function(x){ return x.id === session.userId; });
   var job = { id: uid(), title: byId("jobTitle").value.trim(), buildingType: byId("jobBuildingType").value, m2: byId("jobM2").value.trim(), category: byId("jobCategory").value, budget: Number(byId("jobBudget").value) || 0, district: byId("jobLocationDistrict").value.trim(), phone: byId("jobPhone").value.trim(), desc: byId("jobDesc").value.trim(), ownerId: session.userId, ownerName: me ? (me.ad + " " + (me.soyad||"")) : "Isveren", ownerEmail: me ? me.email : "", createdAt: Date.now(), status: "open", bids: [], assignedUstaName: null };
+  job.teklifUcreti = teklifUcreti(job);
   if(!job.title || !job.budget){ toast("Eksik Bilgi","Lutfen zorunlu alanlari doldurun."); return; }
   jobs.push(job); save(); e.target.reset();
   toast("Ilan Yayinlandi","Ilaniniz ustalarin teklifine acildi.");
@@ -144,9 +164,9 @@ function handleUstaRegister(e){
   e.preventDefault();
   var email = byId("regUstaEmail").value.trim().toLowerCase();
   if(ustalar.some(function(u){ return (u.email||"").toLowerCase() === email; })){ toast("Kayit Mevcut","Bu e-posta ile zaten bir usta hesabi var. Giris yapin."); return; }
-  var u = { id: uid(), ad: byId("regUstaAd").value.trim(), soyad: byId("regUstaSoyad").value.trim(), tel: byId("regUstaTel").value.trim(), email: email, il: byId("regUstaIl").value.trim(), ilce: byId("regUstaIlce").value.trim(), uzmanlik: byId("regUstaUzmanlik").value, sifre: byId("regUstaSifre").value, kredi: 5000 };
+  var u = { id: uid(), ad: byId("regUstaAd").value.trim(), soyad: byId("regUstaSoyad").value.trim(), tel: byId("regUstaTel").value.trim(), email: email, il: byId("regUstaIl").value.trim(), ilce: byId("regUstaIlce").value.trim(), uzmanlik: byId("regUstaUzmanlik").value, sifre: byId("regUstaSifre").value, kredi: 0 };
   ustalar.push(u); session = { role:"usta", userId:u.id, name:u.ad }; save(); e.target.reset(); renderNavAuthArea();
-  toast("Hos Geldiniz","Usta hesabiniz olusturuldu. 5.000 TL teklif bakiyeniz tanimlandi.");
+  toast("Hos Geldiniz","Usta hesabiniz olusturuldu. Teklif vermek icin once bakiye yukleyin.");
   location.hash = "#usta-paneli";
 }
 
@@ -287,7 +307,19 @@ function adminLogout(){ adminSession = null; save(); toast("Cikis","Yonetim otur
 function resetAdminBalance(){ balance = 0; save(); var tb = byId("adminTotalBalanceDisplay"); if(tb) tb.textContent = fmt(0); toast("Sifirlandi","Admin bakiyesi 0 TL yapildi."); }
 function addBankAccountAdmin(e){ e.preventDefault(); var bank = byId("newBankNameInput").value.trim(); var holder = byId("newBankHolderInput").value.trim(); var iban = byId("newBankIbanInput").value.trim(); if(!bank || !holder || !iban){ toast("Eksik","Tum alanlari doldurun."); return; } banks.push({ id: uid(), bank: bank, holder: holder, iban: iban }); save(); e.target.reset(); renderAdminBanks(); toast("Eklendi","Banka hesabi eklendi."); }
 
-function openBidModal(jobId){ var m = byId("bidModal"); if(!m) return; byId("bidTargetJobId").value = jobId; var bm = byId("bidMessage"); if(bm) bm.value = ""; var ba = byId("bidAmount"); if(ba) ba.value = ""; m.classList.remove("hidden"); m.style.display = "flex"; }
+function openBidModal(jobId){
+  var m = byId("bidModal"); if(!m) return;
+  var j = jobs.find(function(x){ return x.id === jobId; });
+  var ucret = teklifUcreti(j);
+  var me = (session && session.role === "usta") ? ustalar.find(function(x){ return x.id === session.userId; }) : null;
+  if(me && (Number(me.kredi) || 0) < ucret){ toast("Bakiye Yetersiz","Bu ilana teklif vermek icin " + fmt(ucret) + " teklif ucreti gerekli. Banka hesabina yonlendiriliyorsunuz."); location.hash = "#kredi-al"; return; }
+  byId("bidTargetJobId").value = jobId;
+  var bm = byId("bidMessage"); if(bm) bm.value = "";
+  var ba = byId("bidAmount"); if(ba) ba.value = "";
+  var note = byId("bidUcretNote");
+  if(note){ note.innerHTML = '<i class="fa-solid fa-receipt text-orange-500"></i> Bu ilanin teklif ucreti: <b class="text-orange-600">' + fmt(ucret) + '</b> &middot; Mevcut bakiyeniz: <b>' + fmt(me ? me.kredi : 0) + '</b>'; }
+  m.classList.remove("hidden"); m.style.display = "flex";
+}
 function closeBidModal(){ var m = byId("bidModal"); if(!m) return; m.classList.add("hidden"); m.style.display = ""; }
 function submitBidForm(e){
   e.preventDefault();
@@ -297,9 +329,13 @@ function submitBidForm(e){
   if(!j){ toast("Hata","Ilan bulunamadi."); closeBidModal(); return; }
   var amount = Number(byId("bidAmount").value) || 0; var msg = byId("bidMessage").value.trim();
   if(amount < 1000){ toast("Gecersiz Tutar","Teklif en az 1.000 TL olmali."); return; }
+  var ucret = teklifUcreti(j);
+  if(!me){ toast("Giris Gerekli","Teklif vermek icin usta olarak giris yapin."); closeBidModal(); location.hash = "#giris"; return; }
+  if((Number(me.kredi) || 0) < ucret){ closeBidModal(); toast("Bakiye Yetersiz","Bu ilanin teklif ucreti " + fmt(ucret) + ". Banka hesabina yonlendiriliyorsunuz."); location.hash = "#kredi-al"; return; }
+  me.kredi = (Number(me.kredi) || 0) - ucret;
   j.bids = j.bids || [];
   j.bids.push({ id: uid(), jobId: jobId, ustaId: me.id, ustaName: (me.ad + " " + (me.soyad||"")), amount: amount, message: msg, createdAt: Date.now(), status: "pending" });
-  save(); closeBidModal(); toast("Teklif Gonderildi","Teklifiniz isverene iletildi.");
+  save(); closeBidModal(); toast("Teklif Gonderildi","Teklifiniz isverene iletildi. " + fmt(ucret) + " teklif ucreti bakiyenizden dusuldu.");
   filterAndRenderJobs(); renderUstaPanel(); renderHome();
 }
 
