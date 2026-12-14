@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İş Var Ustanı Bul | Kademeli Teklif & İhale Pazaryeri</title>
+  <title>İş Var Ustanı Bul | İşveren & Usta/Firma Teklif Pazaryeri</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,48 +36,31 @@
             <span class="font-black text-xl tracking-tight bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
               İş Var Ustanı Bul
             </span>
-            <span class="text-[10px] text-slate-400 font-semibold -mt-1 tracking-wider uppercase">Kademeli Teklif & Min 25 - Maks 50 Teklif İhale Pazarı</span>
+            <span class="text-[10px] text-slate-400 font-semibold -mt-1 tracking-wider uppercase">Usta & İşveren İlan Teklif Portalı</span>
           </div>
         </a>
 
         <!-- Menü Bağlantıları -->
-        <nav class="hidden md:flex items-center gap-6 font-semibold text-sm">
-          <a href="#anasayfa" data-i18n="nav_home" class="nav-link hover:text-orange-600 transition-colors">Anasayfa</a>
-          <a href="#ilanlar" data-i18n="nav_jobs" class="nav-link hover:text-orange-600 transition-colors">İş İlanları (30 İlçe)</a>
-          <a href="#ustalar" data-i18n="nav_masters" class="nav-link hover:text-orange-600 transition-colors">Uzman Ustalar</a>
-          <a href="#kredi-al" id="navKrediLink" class="nav-link text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 font-bold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-500/30">
-            <i class="fa-solid fa-wallet text-amber-500"></i> <span>Bakiye Yükle</span>
+        <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm">
+          <a href="#anasayfa" class="nav-link hover:text-orange-600 transition-colors">Anasayfa</a>
+          <a href="#ilanlar" class="nav-link hover:text-orange-600 transition-colors">İş İlanları</a>
+          <a href="#ustalar" class="nav-link hover:text-orange-600 transition-colors">Uzman Ustalar & Firmalar</a>
+          <a href="#kredi-al" class="nav-link text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-500/30">
+            <i class="fa-solid fa-building-columns text-amber-500"></i> Bakiye Yükle
           </a>
-          <a href="#ilan-olustur" data-i18n="nav_post_job" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold transition-all shadow-md flex items-center gap-2">
-            <i class="fa-solid fa-plus-circle"></i> <span data-i18n="nav_post_job_btn">Ücretsiz İş İlanı Ver</span>
+          <a href="#ilan-olustur" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold transition-all shadow-md flex items-center gap-2">
+            <i class="fa-solid fa-plus-circle"></i> <span>İlan Ver</span>
           </a>
         </nav>
 
-        <!-- Sağ Kontroller -->
-        <div class="flex items-center gap-3">
-          <!-- Rol Değiştirici Switch -->
-          <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-700 p-1 rounded-xl border border-slate-200 dark:border-slate-600">
-            <button id="roleBtnMusteri" onclick="switchActiveRole('musteri')" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-800 text-orange-600 shadow-sm flex items-center gap-1">
-              <i class="fa-solid fa-user"></i> Müşteri
-            </button>
-            <button id="roleBtnUsta" onclick="switchActiveRole('usta')" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1">
-              <i class="fa-solid fa-user-gear"></i> Usta
-            </button>
-          </div>
-
+        <!-- Sağ Kontroller (Kullanıcı Oturumu & Giriş/Kayıt) -->
+        <div class="flex items-center gap-2.5">
           <!-- Dil Seçici -->
-          <div class="relative flex items-center">
-            <select id="langSelect" class="bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-lg px-2 py-1.5 focus:outline-none cursor-pointer border border-slate-200 dark:border-slate-600">
-              <option value="tr">🇹🇷 TR</option>
-              <option value="en">🇺🇸 EN</option>
-              <option value="de">🇩🇪 DE</option>
-              <option value="fr">🇫🇷 FR</option>
-              <option value="es">🇪🇸 ES</option>
-              <option value="ar">🇸🇦 AR</option>
-              <option value="ru">🇷🇺 RU</option>
-              <option value="zh">🇨🇳 ZH</option>
-            </select>
-          </div>
+          <select id="langSelect" class="bg-slate-100 dark:bg-slate-700 text-xs font-bold rounded-lg px-2 py-1.5 focus:outline-none cursor-pointer border border-slate-200 dark:border-slate-600">
+            <option value="tr">🇹🇷 TR</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="de">🇩🇪 DE</option>
+          </select>
 
           <!-- Tema Degistirici -->
           <button id="themeToggleBtn" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors shadow-sm">
@@ -85,21 +68,14 @@
             <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
           </button>
 
-          <!-- Kullanıcı / Panel Rotaları -->
-          <div id="userPanelLink">
-            <a href="#musteri-paneli" id="myPanelBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
-              <i class="fa-solid fa-border-all text-orange-500"></i> <span id="panelBtnText">Müşteri Paneli</span>
-            </a>
+          <!-- DİNAMİK OTURUM ALANI -->
+          <div id="navAuthArea" class="flex items-center gap-2">
+            <!-- JS dinamik doldurur: Giriş/Kayıt Butonları veya Kullanıcı Profili -->
           </div>
 
-          <!-- Usta Bakiye Göstergesi -->
-          <a href="#kredi-al" title="Teklif Bakiyeniz" class="relative px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-black flex items-center gap-1.5 shadow-xs hover:bg-amber-500/20 transition-all">
-            <i class="fa-solid fa-wallet text-amber-500"></i> <span id="topNavUstaKrediText">5.000 ₺ Bakiye</span>
-          </a>
-
-          <!-- Yetkili Giriş -->
-          <a href="#admin" class="text-xs bg-slate-900 text-amber-400 hover:bg-slate-950 px-2.5 py-1.5 rounded-xl font-mono font-bold flex items-center gap-1 shadow-sm border border-amber-500/30">
-            <i class="fa-solid fa-shield-halved text-amber-400"></i> <span data-i18n="nav_admin">Admin</span>
+          <!-- Yetkili Admin Giriş Butonu -->
+          <a href="#admin" class="text-xs bg-slate-900 text-amber-400 hover:bg-slate-950 px-2.5 py-1.5 rounded-xl font-mono font-bold flex items-center gap-1 shadow-sm border border-amber-500/30 ml-1">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i> <span>Admin</span>
           </a>
         </div>
       </div>
@@ -127,96 +103,50 @@
       <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 text-white p-8 sm:p-14 shadow-2xl border border-orange-500/20">
         <div class="relative z-10 max-w-3xl space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 backdrop-blur rounded-full text-xs font-extrabold uppercase tracking-wider text-orange-300">
-            <i class="fa-solid fa-gavel text-amber-400"></i> Kademeli Fiyatlama & Min 25 - Maks 50 Teklif İhale Sistemi
+            <i class="fa-solid fa-handshake-angle text-amber-400"></i> İşveren İlan Verir, Uzman Ustalar & Firmalar Kapalı Teklif Sunar
           </div>
-          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white" data-i18n="hero_title">
-            İstanbul'un 30 İlçesinde İşiniz İçin Kapalı Teklif Alın!
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white">
+            Usta mısınız Yoksa İşveren mi? Hemen Kaydolun, Fiyat Teklifi Alın veya Verin!
           </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="hero_subtitle">
-            Küçük işlerde m²'ye göre <b class="text-amber-400">200 ₺ - 2.150 ₺</b> kademeli teklif bedeli; Villa, Rezidans, Köşk, Yalı, Otel, Fabrika, Atölye, Okul ve Kurs projelerinde <b class="text-amber-400">sabit 4.000 ₺</b> teklif bedeli geçerlidir. Her ilan için en az 25, en fazla 50 teklif verilebilir.
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Ev, villa, otel, fabrika ve tüm mimari tadilat projelerinde en iyi ustalarla buluşun. <b class="text-amber-400">Kayıtlı İşveren</b> olarak ilan yayınlayın veya <b class="text-amber-400">Usta / Firma</b> olarak hemen teklif verin.
           </p>
-          <!-- Hızlı İlan Arama & Kategori Arama -->
-          <div class="flex flex-col sm:flex-row gap-2 bg-white/10 p-2 rounded-2xl backdrop-blur border border-white/10">
-            <div class="flex-1 flex items-center bg-white dark:bg-slate-800 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-100">
-              <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>
-              <input type="text" id="homeSearchInput" placeholder="İlçe veya proje arayın (Örn: Beşiktaş Villa, Sarıyer Otel, Kadıköy Daire...)" class="w-full bg-transparent border-none text-sm focus:outline-none placeholder-slate-400">
-            </div>
-            <button onclick="handleHomeSearch()" class="px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
-              <span data-i18n="search_btn">30 İlçede İlan Ara</span> <i class="fa-solid fa-arrow-right"></i>
-            </button>
+          <!-- Hızlı Kayıt Yönlendirme Kartları -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <a href="#kayit-isveren" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-4 transition-all group cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-base text-white">İşveren Kaydı Oluştur</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Tadilat / hizmet ilanı verin, ustaların tekliflerini toplayın.</p>
+              </div>
+            </a>
+            <a href="#kayit-usta" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-4 transition-all group cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-helmet-safety"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-base text-white">Usta / Firma Teklif Kaydı</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Hemen profilinizi oluşturun, açık iş ilanlarına teklif verin.</p>
+              </div>
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Kademeli Fiyatlandırma & İhale Kuralları Bilgi Bandı -->
-      <div class="p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-500/40 space-y-4 text-xs">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl font-black flex-shrink-0 shadow-md">
-              <i class="fa-solid fa-scale-balanced"></i>
-            </div>
-            <div>
-              <h4 class="font-black text-amber-800 dark:text-amber-300 text-sm sm:text-base">Gelişmiş Teklif Ücreti ve Kota Kuralları</h4>
-              <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
-                Ustalardan alınan teklif ücretleri işin büyüklüğüne ve yapı tipine göre sistem tarafından otomatik hesaplanır.
-              </p>
-            </div>
-          </div>
-          <a href="#kredi-al" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl whitespace-nowrap shadow-md transition-all text-xs flex items-center gap-2">
-            <i class="fa-solid fa-wallet"></i> Bakiye Yükle
-          </a>
+      <!-- Arama Bandı -->
+      <div class="flex flex-col sm:flex-row gap-2 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="flex-1 flex items-center bg-slate-100 dark:bg-slate-900 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-100">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>
+          <input type="text" id="homeSearchInput" placeholder="İlçe veya hizmet kategorisi arayın (Örn: Kadıköy Villa, Boya, Tesisat...)" class="w-full bg-transparent border-none text-sm focus:outline-none placeholder-slate-400">
         </div>
-
-        <!-- Kural Detay Kartları -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-amber-500/20">
-          <div class="bg-white/80 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-amber-500/20 space-y-1">
-            <div class="font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5 text-xs">
-              <i class="fa-solid fa-arrow-up-right-dots text-orange-500"></i> Kademeli Fiyat Skalası
-            </div>
-            <p class="text-[11px] text-slate-500 leading-snug">
-              Küçük işlerden başlayan teklif bedelleri: <b>200, 300, 400, 500, 600, 700, 800, 900, 1000, 1250, 1400, 1500, 1700, 1950, 2150 ₺</b>.
-            </p>
-          </div>
-          <div class="bg-white/80 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-amber-500/20 space-y-1">
-            <div class="font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5 text-xs">
-              <i class="fa-solid fa-building-flag text-indigo-500"></i> Lüks & Ticari Proje Sabiti
-            </div>
-            <p class="text-[11px] text-slate-500 leading-snug">
-              Villa, Rezidans, Köşk, Yalı, Otel, Motel, Fabrika, Atölye, Okul ve Kurs projelerinde teklif ücreti <b>SABİT 4.000 ₺</b>'dir.
-            </p>
-          </div>
-          <div class="bg-white/80 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-amber-500/20 space-y-1">
-            <div class="font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5 text-xs">
-              <i class="fa-solid fa-users-between-lines text-emerald-500"></i> İhale Kotası (25 - 50 Teklif)
-            </div>
-            <p class="text-[11px] text-slate-500 leading-snug">
-              Her ilan için <b>en az 25</b> teklif toplanır, <b>en fazla 50</b> teklif verilebilir. 50 teklife ulaşan ilan teklife kapanır.
-            </p>
-          </div>
-        </div>
+        <button onclick="handleHomeSearch()" class="px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 whitespace-nowrap">
+          İlanlarda Ara <i class="fa-solid fa-arrow-right"></i>
+        </button>
       </div>
 
-      <!-- İstanbul 30 İlçe Bütçe İstatistik Özeti -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
-          <span class="text-2xl font-black text-orange-600 block">30 İlçe</span>
-          <span class="text-xs text-slate-500 font-bold uppercase">İstanbul Kapsamı</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
-          <span class="text-2xl font-black text-emerald-600 block">200₺ - 2150₺</span>
-          <span class="text-xs text-slate-500 font-bold uppercase">Kademeli Teklif Bedeli</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
-          <span class="text-2xl font-black text-amber-500 block">4.000 ₺</span>
-          <span class="text-xs text-slate-500 font-bold uppercase">Sabit Lüks Proje Bedeli</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
-          <span class="text-2xl font-black text-blue-600 block">25 - 50</span>
-          <span class="text-xs text-slate-500 font-bold uppercase">Min / Maks Teklif Kotası</span>
-        </div>
-      </div>
-
-      <!-- Popüler Kategoriler -->
+      <!-- Kategoriler -->
       <div class="space-y-4">
         <div class="flex justify-between items-center">
           <h2 class="text-xl font-bold flex items-center gap-2">
@@ -227,99 +157,231 @@
           </a>
         </div>
         <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-          <!-- JS ile yüklenecek -->
+          <!-- JS doldurur -->
         </div>
       </div>
 
-      <!-- Öne Çıkan Güncel İş İlanları -->
+      <!-- Öne Çıkan Güncel İlanlar -->
       <div class="space-y-4">
         <div class="flex justify-between items-center">
           <h2 class="text-xl font-bold flex items-center gap-2">
-            <i class="fa-solid fa-bolt text-amber-500"></i> 30 İlçeden Aktif İlanlar & Teklif Kotası
+            <i class="fa-solid fa-bolt text-amber-500"></i> Aktif İş İlanları & Teklif Fırsatları
           </h2>
           <a href="#ilanlar" class="text-xs font-bold text-orange-600 hover:underline flex items-center gap-1">
-            Tüm İlanları Listele <i class="fa-solid fa-arrow-right"></i>
+            Tümünü İncele <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
         <div id="homeJobsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- JS ile doldurulacak -->
+          <!-- JS doldurur -->
         </div>
       </div>
 
-      <!-- En Çok Tercih Edilen Onaylı Ustalar -->
+      <!-- Onaylı Ustalar -->
       <div class="space-y-4">
         <h2 class="text-xl font-bold flex items-center gap-2">
-          <i class="fa-solid fa-user-shield text-emerald-500"></i> Onaylı Uzman Mimar & Ustalar (İletişim Bilgileri Kilitli)
+          <i class="fa-solid fa-user-shield text-emerald-500"></i> Kayıtlı Uzman Usta & Firma Profilleri
         </h2>
         <div id="topMastersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- JS ile doldurulacak -->
+          <!-- JS doldurur -->
         </div>
       </div>
     </section>
 
-    <!-- ROTA 2: İLANLAR (30 İSTANBUL İLÇESİ & YAPI TİPİ/FİLTRELEME) -->
+    <!-- ROTA 2: USTA / FİRMA TEKLİF KAYIT FORMALARI -->
+    <section id="route-kayit-usta" class="spa-page max-w-2xl mx-auto space-y-6 hidden">
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-slate-700">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/50 text-blue-600 flex items-center justify-center text-2xl font-bold">
+            <i class="fa-solid fa-helmet-safety"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-black">Usta / Firma Teklif Kayıt Formu</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Açık iş ilanlarını görmek ve hemen teklif vermek için kaydolun.</p>
+          </div>
+        </div>
+
+        <form id="ustaRegisterForm" onsubmit="handleUstaRegister(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İsim (Ad)</label>
+              <input type="text" id="regUstaAd" required placeholder="Ahmet" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Soyisim (Soyad)</label>
+              <input type="text" id="regUstaSoyad" required placeholder="Yılmaz" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Telefon Numarası</label>
+              <input type="text" id="regUstaTel" required placeholder="0532 000 00 00" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">E-posta (Mail Adresi)</label>
+              <input type="email" id="regUstaEmail" required placeholder="usta@firma.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İkamet Ettiği İl</label>
+              <input type="text" id="regUstaIl" required value="İstanbul" placeholder="İstanbul" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İkamet Ettiği İlçe</label>
+              <select id="regUstaIlce" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 text-blue-600">
+                <!-- JS dolduracak -->
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Uzmanlık Alanı / Firma Unvanı (Opsiyonel)</label>
+            <input type="text" id="regUstaUzmanlik" placeholder="Örn: Yılmaz Mimarlık & Dekorasyon / Komple Tadilat Ustası" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Giriş Şifreniz</label>
+            <input type="password" id="regUstaSifre" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl shadow-lg transition-all text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i> Usta / Firma Olarak Kaydol ve Teklif Vermeye Başla
+          </button>
+          <div class="text-center text-xs text-slate-400 pt-2">
+            Zaten hesabınız var mı? <a href="#giris" class="text-blue-600 font-bold hover:underline">Giriş Yapın</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ROTA 3: İŞVEREN KAYIT FORMU -->
+    <section id="route-kayit-isveren" class="spa-page max-w-2xl mx-auto space-y-6 hidden">
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-slate-700">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center text-2xl font-bold">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-black">İşveren Kayıt Formu</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">İlan vermek, teklif almak ve ustalarla anlaşmak için üye olun.</p>
+          </div>
+        </div>
+
+        <form id="isverenRegisterForm" onsubmit="handleIsverenRegister(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İsim (Ad)</label>
+              <input type="text" id="regIsverenAd" required placeholder="Selin" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Soyisim (Soyad)</label>
+              <input type="text" id="regIsverenSoyad" required placeholder="Kaya" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Telefon Numarası</label>
+              <input type="text" id="regIsverenTel" required placeholder="0535 000 00 00" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">E-posta (Mail Adresi)</label>
+              <input type="email" id="regIsverenEmail" required placeholder="musteri@isveren.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İkamet Ettiği İl</label>
+              <input type="text" id="regIsverenIl" required value="İstanbul" placeholder="İstanbul" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İkamet Ettiği İlçe</label>
+              <select id="regIsverenIlce" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 text-orange-600">
+                <!-- JS dolduracak -->
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Giriş Şifreniz</label>
+            <input type="password" id="regIsverenSifre" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-2xl shadow-lg transition-all text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i> İşveren Hesabı Oluştur & İlan Vermeye Başla
+          </button>
+          <div class="text-center text-xs text-slate-400 pt-2">
+            Zaten hesabınız var mı? <a href="#giris" class="text-orange-600 font-bold hover:underline">Giriş Yapın</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ROTA 4: KULLANICI GİRİŞ SAYFASI (E-posta & Şifre) -->
+    <section id="route-giris" class="spa-page max-w-md mx-auto space-y-6 hidden">
+      <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl font-black mx-auto shadow-md">
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </div>
+          <h2 class="text-2xl font-black">Kullanıcı Girişi</h2>
+          <p class="text-xs text-slate-500">Kayıtlı mail adresiniz ve şifrenizle giriş yapın.</p>
+        </div>
+
+        <form id="loginForm" onsubmit="handleUserLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Mail Adresiniz (E-posta)</label>
+            <input type="email" id="loginEmail" required placeholder="ornek@eposta.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Şifreniz</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-xl shadow-lg transition-all text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap & Panele Git
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-700 space-y-2 text-center text-xs">
+          <p class="text-slate-400">Hesabınız yok mu?</p>
+          <div class="flex justify-center gap-3 font-bold">
+            <a href="#kayit-isveren" class="text-orange-600 hover:underline">İşveren Kaydı</a>
+            <span class="text-slate-300">•</span>
+            <a href="#kayit-usta" class="text-blue-600 hover:underline">Usta / Firma Kaydı</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA 5: İLANLAR -->
     <section id="route-ilanlar" class="spa-page space-y-6 hidden">
-      <!-- Filtre Çubuğu -->
       <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           <div>
             <h2 class="text-xl font-black flex items-center gap-2">
-              <i class="fa-solid fa-city text-orange-500"></i> İstanbul 30 İlçe İlan Pazarı
+              <i class="fa-solid fa-city text-orange-500"></i> İstanbul Açık İş İlanları & Teklif Pazarı
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Teklif bedelleri iş ölçeğine (200₺-2150₺) veya lüks yapı türüne (4.000₺) göre değişir.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Giriş yapmış ustalar dilediği ilana teklif verebilir.</p>
           </div>
           <div class="flex items-center gap-2 w-full lg:w-auto">
-            <input type="text" id="jobSearchInput" onkeyup="filterAndRenderJobs()" placeholder="İlanlarda ara (başlık, açıklama)..." class="px-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:outline-none w-full lg:w-56">
-            <select id="jobSortSelect" onchange="filterAndRenderJobs()" class="px-3 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:outline-none font-bold">
-              <option value="newest">En Yeni İlanlar</option>
-              <option value="budget-desc">Bütçe: Yüksekten Düşüğe</option>
-              <option value="budget-asc">Bütçe: Düşükten Yükseğe</option>
-              <option value="bids-desc">En Çok Teklif Alanlar</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Gelişmiş Filtreler -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100 dark:border-slate-700">
-          <div>
-            <label class="block text-[11px] font-black uppercase text-slate-400 mb-1">İlçe Seçimi (30 İlçe)</label>
-            <select id="districtFilterSelect" onchange="filterAndRenderJobs()" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 font-bold text-orange-600">
-              <option value="all">Tüm 30 İstanbul İlçesi</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-black uppercase text-slate-400 mb-1">Yapı / Proje Tipi</label>
-            <select id="buildingTypeFilterSelect" onchange="filterAndRenderJobs()" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 font-bold text-amber-600">
-              <option value="all">Tüm Yapı Tipleri</option>
-              <option value="standart">Daire, Dükkan & Standart M² İşler</option>
-              <option value="luks">Villa, Rezidans, Yalı, Köşk (4000₺ Sabit)</option>
-              <option value="ticari">Otel, Motel, Fabrika, Atölye, Okul, Kurs (4000₺ Sabit)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-black uppercase text-slate-400 mb-1">Hizmet Kategorisi</label>
-            <select id="categoryFilterSelect" onchange="filterAndRenderJobs()" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 font-bold">
-              <option value="all">Tüm Kategoriler</option>
-              <option value="boya">Boya & İtalyan Efekt</option>
-              <option value="tesisat">Su & Doğalgaz Tesisatı</option>
-              <option value="tamirat">Komple İç/Dış Mimari Tadilat</option>
-              <option value="elektrik">Elektrik & Akıllı Ev</option>
-              <option value="nakliyat">Özel Nakliyat & Lojistik</option>
-              <option value="diger">Zemin, Yalıtım & Peyzaj</option>
+            <input type="text" id="jobSearchInput" onkeyup="filterAndRenderJobs()" placeholder="İlanlarda ara..." class="px-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:outline-none w-full lg:w-56">
+            <select id="districtFilterSelect" onchange="filterAndRenderJobs()" class="px-3 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-bold text-orange-600 focus:outline-none">
+              <option value="all">Tüm İlçeler</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- İlan Kartları Listesi -->
       <div id="allJobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- JS ile yüklenir -->
       </div>
     </section>
 
-    <!-- ROTA 3: İLAN OLUŞTUR -->
+    <!-- ROTA 6: İLAN OLUŞTUR (İŞVEREN) -->
     <section id="route-ilan-olustur" class="spa-page max-w-2xl mx-auto space-y-6 hidden">
       <div class="bg-white dark:bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
         <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-slate-700">
@@ -327,289 +389,182 @@
             <i class="fa-solid fa-bullhorn"></i>
           </div>
           <div>
-            <h2 class="text-2xl font-black">Ücretsiz İş İlanı Oluştur</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Yapı tipine ve m²'ye göre teklif alma kuralları otomatik belirlenir.</p>
+            <h2 class="text-2xl font-black">Hizmet / Tadilat İlanı Yayınla</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">İş detayını girin, kayıtlı ustalardan teklif toplayın.</p>
           </div>
         </div>
 
         <form id="createJobForm" onsubmit="submitNewJob(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İş Başlığı</label>
-            <input type="text" id="jobTitle" required placeholder="Örn: Kadıköy Villa Restoration & Peyzaj Projesi" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+            <input type="text" id="jobTitle" required placeholder="Örn: Kadıköy Daire Komple Mimari Tadilat & Boya" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
           </div>
 
-          <!-- Yapı Türü ve Metrekare Seçimi -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Yapı / Proje Türü</label>
-              <select id="jobBuildingType" onchange="calculateOfferFeePreview()" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold text-amber-600 dark:text-amber-400">
+              <select id="jobBuildingType" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 text-amber-600">
                 <option value="Daire">Daire / Konut</option>
                 <option value="Mutfak/Banyo">Mutfak / Banyo Yenileme</option>
                 <option value="Müstakil Ev">Müstakil Ev / Dükkan</option>
-                <option value="Villa">Villa (Sabit 4.000 ₺)</option>
-                <option value="Rezidans">Rezidans (Sabit 4.000 ₺)</option>
-                <option value="Köşk">Köşk (Sabit 4.000 ₺)</option>
-                <option value="Yalı">Yalı (Sabit 4.000 ₺)</option>
-                <option value="Otel">Otel (Sabit 4.000 ₺)</option>
-                <option value="Motel">Motel (Sabit 4.000 ₺)</option>
-                <option value="Fabrika">Fabrika (Sabit 4.000 ₺)</option>
-                <option value="Atölye">Atölye (Sabit 4.000 ₺)</option>
-                <option value="Okul">Okul (Sabit 4.000 ₺)</option>
-                <option value="Kurs">Kurs (Sabit 4.000 ₺)</option>
+                <option value="Villa">Villa</option>
+                <option value="Rezidans">Rezidans</option>
+                <option value="Otel">Otel</option>
+                <option value="Fabrika">Fabrika / Atölye</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Proje Alanı (Metrekare m²)</label>
-              <input type="number" id="jobM2" oninput="calculateOfferFeePreview()" required min="10" max="50000" placeholder="Örn: 120" value="120" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Metrekare (m²)</label>
+              <input type="number" id="jobM2" required min="10" max="50000" placeholder="Örn: 120" value="120" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500">
             </div>
-          </div>
-
-          <!-- Otomatik Hesaplanan Teklif Bedeli Önizlemesi -->
-          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-500/40 flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-calculator text-amber-500 text-base"></i>
-              <span class="font-bold text-slate-700 dark:text-slate-300">Usta Teklif Verme Bedeli (Sistem Hesaplaması):</span>
-            </div>
-            <span id="jobOfferFeePreviewBadge" class="px-3 py-1 bg-amber-500 text-slate-950 font-black text-sm rounded-xl shadow">
-              200 ₺
-            </span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Hizmet Kategorisi</label>
-              <select id="jobCategory" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold">
+              <select id="jobCategory" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <option value="tamirat">Komple İç/Dış Mimari Tadilat</option>
                 <option value="boya">Boya, Badana & İtalyan Efekt</option>
-                <option value="tesisat">Su, Doğalgaz & Yerden Isıtma</option>
-                <option value="elektrik">Elektrik & Akıllı Ev Sistemleri</option>
-                <option value="nakliyat">Evden Eve & Ağır Yük Nakliyat</option>
-                <option value="diger">Peyzaj, Zemin & Çatı Çözümleri</option>
+                <option value="tesisat">Su, Doğalgaz & Isıtma</option>
+                <option value="elektrik">Elektrik & Akıllı Ev</option>
+                <option value="nakliyat">Evden Eve & Lojistik</option>
+                <option value="diger">Peyzaj & Zemin Çözümleri</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Tahmini Bütçeniz (TL)</label>
-              <input type="number" id="jobBudget" required min="10000" max="50000000" placeholder="Örn: 350000" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold text-emerald-600">
+              <input type="number" id="jobBudget" required min="5000" max="50000000" placeholder="Örn: 250000" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-emerald-600 focus:outline-none focus:ring-2 focus:ring-orange-500">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İstanbul İlçesi (30 Seçenek)</label>
-              <select id="jobLocationDistrict" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold text-orange-600">
-                <option value="Kadıköy">İstanbul / Kadıköy</option>
-                <option value="Beşiktaş">İstanbul / Beşiktaş</option>
-                <option value="Üsküdar">İstanbul / Üsküdar</option>
-                <option value="Bakırköy">İstanbul / Bakırköy</option>
-                <option value="Şişli">İstanbul / Şişli</option>
-                <option value="Maltepe">İstanbul / Maltepe</option>
-                <option value="Beylikdüzü">İstanbul / Beylikdüzü</option>
-                <option value="Pendik">İstanbul / Pendik</option>
-                <option value="Ataşehir">İstanbul / Ataşehir</option>
-                <option value="Sarıyer">İstanbul / Sarıyer</option>
-                <option value="Fatih">İstanbul / Fatih</option>
-                <option value="Beyoğlu">İstanbul / Beyoğlu</option>
-                <option value="Ümraniye">İstanbul / Ümraniye</option>
-                <option value="Kartal">İstanbul / Kartal</option>
-                <option value="Küçükçekmece">İstanbul / Küçükçekmece</option>
-                <option value="Büyükçekmece">İstanbul / Büyükçekmece</option>
-                <option value="Eyüpsultan">İstanbul / Eyüpsultan</option>
-                <option value="Zeytinburnu">İstanbul / Zeytinburnu</option>
-                <option value="Kağıthane">İstanbul / Kağıthane</option>
-                <option value="Başakşehir">İstanbul / Başakşehir</option>
-                <option value="Avcılar">İstanbul / Avcılar</option>
-                <option value="Gaziosmanpaşa">İstanbul / Gaziosmanpaşa</option>
-                <option value="Sultangazi">İstanbul / Sultangazi</option>
-                <option value="Esenyurt">İstanbul / Esenyurt</option>
-                <option value="Sancaktepe">İstanbul / Sancaktepe</option>
-                <option value="Tuzla">İstanbul / Tuzla</option>
-                <option value="Silivri">İstanbul / Silivri</option>
-                <option value="Çekmeköy">İstanbul / Çekmeköy</option>
-                <option value="Beykoz">İstanbul / Beykoz</option>
-                <option value="Arnavutköy">İstanbul / Arnavutköy</option>
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İlçe Seçimi</label>
+              <select id="jobLocationDistrict" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold focus:outline-none text-orange-600">
+                <!-- JS doldurur -->
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Telefon Numaranız (Kilitli Saklanır)</label>
-              <input type="text" id="jobPhone" required placeholder="0532 *** ** **" value="0532 999 88 77" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-mono">
+              <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İletişim Telefonunuz</label>
+              <input type="text" id="jobPhone" required placeholder="0532 *** ** **" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono focus:outline-none">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">İşin Detaylı Açıklaması</label>
-            <textarea id="jobDesc" rows="4" required placeholder="Projenin metrekare bilgisi, malzeme istekleriniz ve teslimat detaylarınızı yazınız..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+            <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Açıklama & İstekleriniz</label>
+            <textarea id="jobDesc" rows="4" required placeholder="İşin teslim süresi, kullanılacak malzeme detaylarını yazınız..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
           </div>
 
-          <button type="submit" class="w-full py-4 bg-orange-600 hover:bg-orange-700 text-white font-extrabold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 text-base">
-            <i class="fa-solid fa-paper-plane"></i> İlanı Yayınla (En Az 25, En Fazla 50 Teklif)
+          <button type="submit" class="w-full py-4 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-2xl shadow-lg transition-all text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> İlanı Yayınla & Teklifleri Topla
           </button>
         </form>
       </div>
     </section>
 
-    <!-- ROTA 4: UZMAN USTALAR LİSTESİ -->
+    <!-- ROTA 7: UZMAN USTALAR -->
     <section id="route-ustalar" class="spa-page space-y-6 hidden">
       <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-        <div>
-          <h2 class="text-2xl font-black flex items-center gap-2">
-            <i class="fa-solid fa-user-check text-orange-500"></i> Onaylı Uzman Mimar & Ustalar
-          </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Doğrudan mesajlaşma kapalıdır. Telefon numaraları yalnız kabul edilen tekliflerde açılır.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <input type="text" id="ustaSearchInput" onkeyup="searchUstalar()" placeholder="Usta adı veya uzmanlık ara..." class="px-4 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:outline-none">
-        </div>
+        <h2 class="text-2xl font-black flex items-center gap-2">
+          <i class="fa-solid fa-user-check text-orange-500"></i> Onaylı Usta & Firma Rehberi
+        </h2>
+        <input type="text" id="ustaSearchInput" onkeyup="searchUstalar()" placeholder="Usta adı veya uzmanlık ara..." class="px-4 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 focus:outline-none">
       </div>
-
       <div id="allUstalarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- JS ile yüklenir -->
+        <!-- JS yükler -->
       </div>
     </section>
 
-    <!-- ROTA 5: USTA BAKİYE / KREDİ YÜKLEME SAYFASI -->
-    <section id="route-kredi-al" class="spa-page space-y-6 hidden max-w-4xl mx-auto">
+    <!-- ROTA 8: BAKİYE YÜKLE (IBAN / HAVALE) -->
+    <section id="route-kredi-al" class="spa-page space-y-8 hidden max-w-5xl mx-auto">
       <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl text-center space-y-4">
-        <div class="w-16 h-16 rounded-3xl bg-amber-500/20 text-amber-500 flex items-center justify-center text-3xl font-black mx-auto border border-amber-500/30">
-          <i class="fa-solid fa-wallet"></i>
+        <div class="w-16 h-16 rounded-3xl bg-amber-500/20 text-amber-500 flex items-center justify-center text-3xl font-black mx-auto border border-amber-500/30 shadow-md">
+          <i class="fa-solid fa-building-columns"></i>
         </div>
-        <h2 class="text-2xl font-black">Usta Teklif Bakiyesi Yükle</h2>
-        <p class="text-xs text-slate-500 max-w-xl mx-auto leading-relaxed">
-          Platformumuzda spam iletişim ve doğrudan mesajlaşma engellenmiştir. Ustalar teklif vermek için kademeli bedellere (<b>200₺ - 2150₺</b> veya <b>4000₺ Sabit</b>) göre teklif bakiyesinden harcama yapar.
+        <h2 class="text-3xl font-black tracking-tight">Banka Hesabı / IBAN ile Bakiye Yükle</h2>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          Banka havalesi sonrası ödeme bildiriminde bulunun. Bakiyeniz yönetim onayının ardından anında hesabınıza tanımlanır.
         </p>
-        <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 font-bold text-sm border border-slate-200 dark:border-slate-600">
-          <span>Mevcut Teklif Bakiyeniz:</span>
-          <span id="currentUstaKrediBadge" class="text-emerald-600 dark:text-emerald-400 font-black text-xl">5.000 ₺</span>
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-500/40 font-bold text-sm shadow-sm">
+          <span class="text-slate-600 dark:text-slate-300">Mevcut Bakiyeniz:</span>
+          <span id="currentUstaKrediBadge" class="text-emerald-600 dark:text-emerald-400 font-black text-2xl">5.000 ₺</span>
         </div>
       </div>
 
-      <!-- Bakiye Paketleri -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Paket 1 -->
-        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4 hover:border-amber-500 transition-all">
-          <div>
-            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase">Standart Paket</span>
-            <h3 class="text-2xl font-black mt-3">2.000 ₺ Bakiye</h3>
-            <p class="text-xs text-slate-400 mt-1">Yaklaşık 5-8 Standart İlana Teklif Verme</p>
-            <div class="text-3xl font-black text-emerald-600 mt-4">2.000 ₺</div>
-          </div>
-          <button onclick="buyCreditPackage(2000)" class="w-full py-3 bg-slate-900 hover:bg-slate-950 text-white font-bold rounded-xl text-xs transition-all shadow">
-            Hemen Bakiye Yükle
-          </button>
-        </div>
-        <!-- Paket 2 -->
-        <div class="bg-gradient-to-b from-amber-500/10 to-orange-500/10 dark:from-amber-950/30 dark:to-orange-950/30 p-6 rounded-3xl border-2 border-amber-500 shadow-lg flex flex-col justify-between space-y-4 relative">
-          <span class="absolute -top-3 right-6 px-3 py-1 bg-amber-500 text-slate-950 font-black text-[10px] rounded-full uppercase shadow">En Popüler</span>
-          <div>
-            <span class="px-2.5 py-1 bg-amber-100 text-amber-800 font-bold text-[10px] rounded-lg uppercase">Profesyonel Usta Paketi</span>
-            <h3 class="text-2xl font-black mt-3">5.000 ₺ Bakiye</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Villa, Otel veya 15+ Standart İlan Teklifi</p>
-            <div class="text-3xl font-black text-amber-600 mt-4">5.000 ₺</div>
-          </div>
-          <button onclick="buyCreditPackage(5000)" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs transition-all shadow-md">
-            Hemen Bakiye Yükle
-          </button>
-        </div>
-        <!-- Paket 3 -->
-        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4 hover:border-amber-500 transition-all">
-          <div>
-            <span class="px-2.5 py-1 bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 font-bold text-[10px] rounded-lg uppercase">Kurumsal Müteahhit Paketi</span>
-            <h3 class="text-2xl font-black mt-3">15.000 ₺ Bakiye</h3>
-            <p class="text-xs text-slate-400 mt-1">Sınırsız İhale Takibi & Lüks Proje Önceliği</p>
-            <div class="text-3xl font-black text-emerald-600 mt-4">15.000 ₺</div>
-          </div>
-          <button onclick="buyCreditPackage(15000)" class="w-full py-3 bg-slate-900 hover:bg-slate-950 text-white font-bold rounded-xl text-xs transition-all shadow">
-            Hemen Bakiye Yükle
-          </button>
-        </div>
+      <div id="userBankAccountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS doldurur -->
       </div>
     </section>
 
-    <!-- ROTA 6: MÜŞTERİ PANELİ -->
+    <!-- ROTA 9: MÜŞTERİ / İŞVEREN PANELİ -->
     <section id="route-musteri-paneli" class="spa-page space-y-6 hidden">
-      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex justify-between items-center">
         <div class="flex items-center gap-4">
           <div class="w-14 h-14 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-2xl font-black shadow-md">
-            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-user-tie"></i>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl font-bold" id="musteriProfileName">Müşteri Hesabı</h2>
-              <span class="px-2 py-0.5 bg-orange-100 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300 text-[10px] font-black rounded-md uppercase">Hizmet Alan</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-0.5" id="musteriProfileEmail">musteri@isvarustanibul.com</p>
+            <h2 class="text-xl font-bold" id="musteriProfileName">İşveren Hesabı</h2>
+            <p class="text-xs text-slate-400" id="musteriProfileEmail">musteri@isvarustanibul.com</p>
           </div>
         </div>
-        <div class="flex gap-2">
-          <a href="#ilan-olustur" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold shadow transition-all flex items-center gap-1">
-            <i class="fa-solid fa-plus"></i> Yeni İlan Ver
-          </a>
-        </div>
+        <a href="#ilan-olustur" class="px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-bold shadow">+ Yeni İlan Ver</a>
       </div>
 
-      <!-- Müşteri İlanları ve Gelen Teklifler -->
       <div class="space-y-4">
         <h3 class="font-bold text-lg flex items-center gap-2">
-          <i class="fa-solid fa-folder-open text-orange-500"></i> İlanlarım, Teklif Kota Durumu (25 - 50) & Gelen Teklifler
+          <i class="fa-solid fa-folder-open text-orange-500"></i> Yayınladığım İlanlar ve Gelen Teklifler
         </h3>
         <div id="musteriJobsContainer" class="space-y-4">
-          <!-- JS ile dolacak -->
+          <!-- JS doldurur -->
         </div>
       </div>
     </section>
 
-    <!-- ROTA 7: USTA PANELİ -->
+    <!-- ROTA 10: USTA PANELİ -->
     <section id="route-usta-paneli" class="spa-page space-y-6 hidden">
-      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex justify-between items-center">
         <div class="flex items-center gap-4">
           <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl font-black shadow-md">
-            <i class="fa-solid fa-user-gear"></i>
+            <i class="fa-solid fa-helmet-safety"></i>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl font-bold" id="ustaProfileName">Usta / Yüklenici Paneli</h2>
-              <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 text-[10px] font-black rounded-md uppercase">Onaylı Usta</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-0.5" id="ustaProfileSpecialty">Mimari Tadilat, İnşaat & Proje Yüklenicisi</p>
+            <h2 class="text-xl font-bold" id="ustaProfileName">Usta Paneli</h2>
+            <p class="text-xs text-slate-400" id="ustaProfileSpecialty">Kayıtlı Uzman Usta</p>
           </div>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="text-right">
-            <div class="text-[10px] font-extrabold text-slate-400 uppercase">Teklif Bakiyeniz</div>
-            <div class="text-xl font-black text-amber-500 dark:text-amber-400" id="ustaPanelKrediText">5.000 ₺</div>
-          </div>
-          <a href="#kredi-al" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-xs font-black shadow transition-all flex items-center gap-1">
-            <i class="fa-solid fa-plus-circle"></i> Bakiye Yükle
-          </a>
+        <div class="text-right">
+          <div class="text-[10px] font-extrabold text-slate-400 uppercase">Teklif Bakiyeniz</div>
+          <div class="text-xl font-black text-amber-500" id="ustaPanelKrediText">5.000 ₺</div>
         </div>
       </div>
 
-      <!-- Ustanın Verdiği Teklifler ve Alınan İşler -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
           <h3 class="font-bold text-md flex items-center gap-2">
             <i class="fa-solid fa-paper-plane text-blue-500"></i> Verdiğim Teklifler
           </h3>
           <div id="ustaMyBidsList" class="space-y-3">
-            <!-- JS ile doldurulur -->
+            <!-- JS doldurur -->
           </div>
         </div>
         <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
           <h3 class="font-bold text-md flex items-center gap-2">
-            <i class="fa-solid fa-circle-check text-emerald-500"></i> Kabul Edilen İşlerim (Açık İletişim)
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Kabul Edilen İşlerim
           </h3>
           <div id="ustaActiveJobsList" class="space-y-3">
-            <!-- JS ile doldurulur -->
+            <!-- JS doldurur -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROTA 8: KADEMELİ YETKİLİ / ADMİN PANELİ -->
+    <!-- ROTA 11: YETKİLİ ADMİN PANELİ & BAKİYE SIFIRLAMA MODÜLÜ -->
     <section id="route-admin" class="spa-page space-y-6 hidden">
       <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-2xl flex justify-between items-center border border-slate-800">
         <div>
           <h2 class="text-2xl font-black text-amber-400 flex items-center gap-2">
-            <i class="fa-solid fa-shield-halved"></i> Güvenlikli Yönetim Paneli
+            <i class="fa-solid fa-shield-halved"></i> Yönetim Paneli & Admin Bakiye Denetimi
           </h2>
           <p class="text-xs text-slate-400 mt-1">
             Giriş Seviyesi: <span id="currentRoleBadge" class="font-extrabold text-amber-400 uppercase">Giriş Yapılmadı</span>
@@ -620,234 +575,91 @@
         </button>
       </div>
 
-      <!-- Yetkili Giriş Formu -->
+      <!-- Giriş Formu -->
       <div id="adminLoginFormCard" class="max-w-md mx-auto bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
-        <h3 class="text-lg font-bold text-center">Yönetim Girişi</h3>
-        <p class="text-xs text-slate-500 text-center leading-relaxed">Girdiğiniz şifreye göre Admin, Müdür veya Yönetim yetkileri açılır.</p>
+        <h3 class="text-lg font-bold text-center">Admin / Yönetim Girişi</h3>
         <div>
           <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Yetkili Şifresi</label>
-          <input type="password" id="adminPassInput" placeholder="Giriş şifreniz..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+          <input type="password" id="adminPassInput" placeholder="Giriş şifreniz..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none font-mono">
         </div>
-        <button onclick="authenticateAdmin()" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl transition-all shadow-md text-sm">
+        <button onclick="authenticateAdmin()" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-sm shadow">
           Panele Giriş Yap
         </button>
-        <div class="text-[11px] text-slate-400 text-center space-y-1 pt-3 border-t border-slate-200 dark:border-slate-700">
-          <div class="font-bold uppercase text-slate-500">Varsayılan Yetkili Şifreleri:</div>
-          <div>Admin: <code class="text-blue-500 font-bold">admin123</code> | Müdür: <code class="text-indigo-500 font-bold">mudur123</code> | Yönetim: <code class="text-amber-500 font-bold">yonetim123</code></div>
+        <div class="text-[11px] text-slate-400 text-center pt-2">
+          Varsayılan Şifreler: Admin: <code class="text-blue-500 font-bold">admin123</code> | Müdür: <code class="text-indigo-500 font-bold">mudur123</code> | Yönetim: <code class="text-amber-500 font-bold">yonetim123</code>
         </div>
       </div>
 
-      <!-- KADEMELİ PANEL İÇERİKLERİ -->
-      <div id="adminPanelContent" class="hidden space-y-6">
+      <!-- Panel İçeriği -->
+      <div id="adminPanelContent" class="hidden space-y-8">
         
-        <!-- LEVEL 1: ADMİN ALANI -->
+        <!-- BAKİYE SIFIRLAMA BANNER'I (ADMİN KONTROLÜ) -->
+        <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-slate-900 p-6 rounded-3xl border-2 border-amber-500/40 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1">
+            <span class="text-[11px] font-black uppercase text-amber-500 tracking-wider flex items-center gap-1">
+              <i class="fa-solid fa-vault"></i> Platform Komisyon & Sistem Bakiyesi
+            </span>
+            <div class="text-3xl font-black text-amber-400 flex items-center gap-2">
+              <span id="adminTotalBalanceDisplay">0 ₺</span>
+              <span class="text-xs text-slate-400 font-normal">(Toplam Biriken Komisyon)</span>
+            </div>
+            <p class="text-xs text-slate-300">Sistem komisyonlarını veya admin bakiyesini sıfırlamak için aşağıdaki butonu kullanabilirsiniz.</p>
+          </div>
+          <button onclick="resetAdminBalance()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-black rounded-2xl text-xs shadow-lg transition-transform active:scale-95 flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left"></i> Admin Bakiyesini Sıfırla (0 ₺ Yap)
+          </button>
+        </div>
+
+        <!-- Seviye 1: Moderasyon & İlanlar -->
         <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
-          <div class="flex justify-between items-center border-b pb-3 border-slate-100 dark:border-slate-700">
-            <h3 class="font-bold text-base text-blue-600 flex items-center gap-2">
-              <i class="fa-solid fa-list-check"></i> Seviye 1: Admin Moderasyon & Bakiye Yönetimi
-            </h3>
-            <span class="text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 px-2.5 py-1 rounded-full font-bold">Tüm Adminler</span>
-          </div>
-          
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- İlan Moderasyonu -->
-            <div class="space-y-3">
-              <h4 class="font-bold text-xs uppercase text-slate-400">Aktif İlan Yönetimi & Silme (30 İlçe)</h4>
-              <div id="adminJobsTable" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs">
-                <!-- JS doldurur -->
-              </div>
-            </div>
-            <!-- Usta Belge Doğrulama Onayları -->
-            <div class="space-y-3">
-              <h4 class="font-bold text-xs uppercase text-slate-400">Usta Bakiye Yükleme</h4>
-              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
-                <div class="flex gap-2">
-                  <input type="number" id="adminAddCreditInput" placeholder="Eklenecek TL Bakiyesi" value="1000" class="flex-1 px-3 py-2 text-xs rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600 font-bold">
-                  <button onclick="adminAddCreditToUsta()" class="px-4 py-2 bg-amber-500 text-slate-950 rounded-xl text-xs font-black shadow">Usta Hesabına Bakiye Yükle</button>
-                </div>
-              </div>
-              <div id="adminUstaApprovalList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs">
-                <!-- JS doldurur -->
-              </div>
-            </div>
+          <h3 class="font-bold text-base text-blue-600 flex items-center gap-2">
+            <i class="fa-solid fa-list-check"></i> Aktif İlan & Kullanıcı Moderasyonu
+          </h3>
+          <div id="adminJobsTable" class="space-y-2 text-xs">
+            <!-- JS doldurur -->
           </div>
         </div>
 
-        <!-- LEVEL 2: MÜDÜR ALANI -->
-        <div id="managerSection" class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-indigo-500/30 space-y-4 hidden shadow-md">
-          <div class="flex justify-between items-center border-b pb-3 border-slate-100 dark:border-slate-700">
-            <h3 class="font-bold text-base text-indigo-600 flex items-center gap-2">
-              <i class="fa-solid fa-user-tie"></i> Seviye 2: Müdür Onay & İşe Alım / Çıkarma Talepleri & IBAN
-            </h3>
-            <span class="text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 px-2.5 py-1 rounded-full font-bold">Müdür & Yönetim Yetkisi</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Talep Formu -->
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
-              <h4 class="font-bold text-xs uppercase text-slate-500">İşe Alım / İşten Çıkarma Onay Talebi Gönder</h4>
-              <input type="text" id="reqStaffName" placeholder="Personel Adı Soyadı" class="w-full px-3 py-2 text-xs rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600">
-              <select id="reqType" class="w-full px-3 py-2 text-xs rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600 font-bold">
-                <option value="hire">İşe Alım Onayı İsteyin</option>
-                <option value="fire">İşten Çıkarma Onayı İsteyin</option>
-              </select>
-              <textarea id="reqReason" placeholder="Zorunlu Gerekçe / Sebep Raporu (Yönetim onayına düşer)..." class="w-full px-3 py-2 text-xs rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600"></textarea>
-              <button onclick="sendManagerRequest()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow">Yönetim Onayına Gönder</button>
-            </div>
-            <!-- IBAN Yönetimi -->
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
-              <h4 class="font-bold text-xs uppercase text-slate-500">Platform Banka Hesabı / IBAN Yönetimi</h4>
-              <div id="ibanList" class="space-y-2 max-h-36 overflow-y-auto text-xs">
-                <!-- JS doldurur -->
-              </div>
-              <div class="flex gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-                <input type="text" id="newIbanInput" placeholder="TR00 0000 0000... (Banka Adı)" class="flex-1 px-3 py-2 text-xs rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600 font-mono">
-                <button onclick="addIban()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">Ekle</button>
-              </div>
-            </div>
+        <!-- Seviye 2 & 3: Banka/IBAN Ekleme ve Şifre Yönetimi -->
+        <div id="managerSection" class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-indigo-500/30 space-y-4 hidden">
+          <h3 class="font-bold text-base text-indigo-600 flex items-center gap-2">
+            <i class="fa-solid fa-building-columns"></i> Platform Banka / IBAN Hesabı Ekle & Sil
+          </h3>
+          <form onsubmit="addBankAccountAdmin(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="newBankNameInput" required placeholder="Banka Adı" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-bold">
+            <input type="text" id="newBankHolderInput" required placeholder="Alıcı Unvanı" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-bold">
+            <input type="text" id="newBankIbanInput" required placeholder="TR00 0000 0000 0000 0000 00" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-mono text-xs">
+            <button type="submit" class="sm:col-span-3 py-2 bg-emerald-600 text-white font-bold rounded-xl text-xs">Banka Hesabı Ekle</button>
+          </form>
+          <div id="adminBankAccountsList" class="space-y-2 text-xs pt-2 border-t border-slate-200 dark:border-slate-700">
+            <!-- JS doldurur -->
           </div>
         </div>
-
-        <!-- LEVEL 3: YÖNETİM ALANI -->
-        <div id="directorSection" class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-500 space-y-4 hidden shadow-xl">
-          <div class="flex justify-between items-center border-b pb-3 border-slate-100 dark:border-slate-700">
-            <h3 class="font-bold text-base text-amber-500 flex items-center gap-2">
-              <i class="fa-solid fa-crown"></i> Seviye 3: Üst Yönetim Karar & Şifre Değiştirme
-            </h3>
-            <span class="text-xs bg-amber-500 text-slate-950 font-black px-3 py-1 rounded-full uppercase">Tam Yetkili Yönetim</span>
-          </div>
-          
-          <!-- Müdür Onay Bekleyen Talepler -->
-          <div class="space-y-3">
-            <h4 class="font-bold text-xs uppercase text-slate-400">Müdürlerden Gelen Onay Bekleyen Raporlar</h4>
-            <div id="pendingRequestsList" class="space-y-2">
-              <!-- JS ile dolduracak -->
-            </div>
-          </div>
-
-          <!-- Şifre Değiştirme ve JSON Yedek -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-200 dark:border-slate-700">
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 space-y-3 border border-slate-200 dark:border-slate-700">
-              <h4 class="font-bold text-xs uppercase text-slate-500">Tüm Seviye Şifrelerini Güncelle</h4>
-              <div class="space-y-2 text-xs font-mono">
-                <input type="text" id="newAdminPass" placeholder="Yeni Admin Şifresi" class="w-full px-3 py-2 rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600">
-                <input type="text" id="newManagerPass" placeholder="Yeni Müdür Şifresi" class="w-full px-3 py-2 rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600">
-                <input type="text" id="newDirectorPass" placeholder="Yeni Yönetim Şifresi" class="w-full px-3 py-2 rounded-xl border dark:bg-slate-800 border-slate-300 dark:border-slate-600">
-                <button onclick="updateSystemPasswords()" class="w-full py-2.5 bg-amber-500 text-slate-950 font-black rounded-xl shadow font-sans text-xs">Tüm Şifreleri Güncelle</button>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 space-y-3 border border-slate-200 dark:border-slate-700">
-              <h4 class="font-bold text-xs uppercase text-slate-500">Sistem Verilerini JSON İçe/Dışa Aktar</h4>
-              <p class="text-xs text-slate-400">Platform verilerini yedekleyin veya başka bir cihaza yükleyin.</p>
-              <div class="flex gap-2 pt-2">
-                <button onclick="exportSystemData()" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow">Yedek İndir (.JSON)</button>
-                <button onclick="document.getElementById('importFileInput').click()" class="flex-1 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow">Yedek Yükle</button>
-                <input type="file" id="importFileInput" onchange="importSystemData(event)" class="hidden" accept=".json">
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   </main>
 
-  <!-- MODAL 1: İLAN DETAY VE TEKLİFLER MODALI -->
-  <div id="jobModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative border border-slate-200 dark:border-slate-700">
-      <button onclick="closeJobModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div id="jobModalContent" class="space-y-4">
-        <!-- JS dinamik doldurur -->
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: USTA KREDİLİ TEKLİF VERME MODALI -->
+  <!-- MODAL: TEKLİF VERME MODALI -->
   <div id="bidModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-200 dark:border-slate-700">
       <button onclick="closeBidModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="text-lg font-bold mb-1 flex items-center gap-2">
-        <i class="fa-solid fa-gavel text-orange-500"></i> İlana Kapalı Teklif Ver
+      <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-gavel text-orange-500"></i> İlana Kapalı Teklif Sun
       </h3>
-      <p id="bidModalFeeNotice" class="text-xs text-amber-600 dark:text-amber-400 font-bold mb-4 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl border border-amber-500/30 flex items-center gap-1.5">
-        <i class="fa-solid fa-coins"></i> Bu teklif için hesabınızdan <b>200 ₺</b> düşülecektir.
-      </p>
       <form id="bidSubmitForm" onsubmit="submitBidForm(event)" class="space-y-3">
         <input type="hidden" id="bidTargetJobId">
         <div>
           <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Teklif Tutarı (TL)</label>
-          <input type="number" id="bidAmount" required min="1000" placeholder="Örn: 250000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-emerald-600 focus:outline-none">
+          <input type="number" id="bidAmount" required min="1000" placeholder="Örn: 150000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-emerald-600 focus:outline-none">
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Teklif Açıklaması & Mimari İş Planı</label>
-          <textarea id="bidMessage" rows="3" required placeholder="Malzeme detayları, anahtar teslim süresi ve garanti şartlarınızı belirtin..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none"></textarea>
+          <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Teklif Açıklamanız & Süre</label>
+          <textarea id="bidMessage" rows="3" required placeholder="Teslim süresi ve malzeme standartlarınızı yazın..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none"></textarea>
         </div>
-        <button type="submit" id="bidSubmitBtn" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-sm shadow transition-all flex items-center justify-center gap-2">
-          <i class="fa-solid fa-paper-plane"></i> Teklifi Gönder & Bakiyeden Düş
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: GÜVENLİ HAVUZ (ESCROW) ÖDEME MODALI -->
-  <div id="escrowModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-200 dark:border-slate-700 space-y-4">
-      <button onclick="closeEscrowModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="flex items-center gap-3 border-b pb-3 border-slate-100 dark:border-slate-700">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold">
-          <i class="fa-solid fa-vault"></i>
-        </div>
-        <div>
-          <h3 class="text-base font-bold">Teklifi Kabul Et & İletişimi Aç</h3>
-          <p class="text-xs text-slate-400">Ödemeyi kilitlediğinizde ustanın telefonu açılır</p>
-        </div>
-      </div>
-      <div id="escrowModalDetails" class="text-xs space-y-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
-        <!-- JS dinamik doldurur -->
-      </div>
-      <div class="space-y-2">
-        <label class="block text-xs font-bold uppercase text-slate-500">Kart Numarası (Simülasyon)</label>
-        <input type="text" placeholder="4543 **** **** 8899" value="4543 8900 1122 8899" class="w-full px-3 py-2 rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-xs font-mono">
-      </div>
-      <button id="confirmEscrowBtn" onclick="confirmEscrowPayment()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-sm flex items-center justify-center gap-2">
-        <i class="fa-solid fa-lock-open"></i> Ödemeyi Kilitle, Teklifi Kabul Et & Telefonu Gör
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL 4: USTA DEĞERLENDİRME & PUANLAMA MODALI -->
-  <div id="reviewModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-200 dark:border-slate-700 space-y-4">
-      <button onclick="closeReviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="text-lg font-bold flex items-center gap-2">
-        <i class="fa-solid fa-star text-amber-400"></i> Ustayı Değerlendir & Puan Ver
-      </h3>
-      <form id="reviewSubmitForm" onsubmit="submitReviewForm(event)" class="space-y-3">
-        <input type="hidden" id="reviewJobId">
-        <input type="hidden" id="reviewUstaId">
-        <div>
-          <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Puanınız (1 - 5 Yıldız)</label>
-          <select id="reviewRating" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-bold text-amber-500">
-            <option value="5">⭐⭐⭐⭐⭐ (5/5) Mükemmel İşçilik & Süreç</option>
-            <option value="4">⭐⭐⭐⭐ (4/5) Çok İyi</option>
-            <option value="3">⭐⭐⭐ (3/5) Orta / Yeterli</option>
-            <option value="2">⭐⭐ (2/5) Zayıf</option>
-            <option value="1">⭐ (1/5) Kötü</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase mb-1 text-slate-500">Yorumunuz</label>
-          <textarea id="reviewText" rows="3" required placeholder="Ustanın hızı, malzeme kalitesi ve iletişimi hakkında düşünceleriniz..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none"></textarea>
-        </div>
-        <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-sm shadow transition-all flex items-center justify-center gap-2">
-          <i class="fa-solid fa-check"></i> Değerlendirmeyi Kaydet & Havuz Ödemesini Tamamla
+        <button type="submit" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-sm shadow flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> Teklifi Gönder
         </button>
       </form>
     </div>
@@ -858,13 +670,13 @@
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-300">
         <div class="w-6 h-6 rounded bg-orange-600 text-white flex items-center justify-center text-xs font-black">U</div>
-        İş Var Ustanı Bul — Kademeli Teklif & Min 25 - Maks 50 Teklif İhale Platformu
+        İş Var Ustanı Bul — İşveren & Usta Teklif Platformu
       </div>
-      <p>© 2025 İş Var Ustanı Bul Inc. Teklif bedelleri 200₺-2150₺ & 4000₺ kuralına tabidir.</p>
-      <div class="flex gap-4">
-        <a href="#anasayfa" class="hover:underline">Gizlilik Sözleşmesi</a>
-        <a href="#kredi-al" class="hover:underline font-bold text-emerald-600">Bakiye Paketleri</a>
-        <a href="#admin" class="hover:underline text-amber-500 font-bold">Yönetim Paneli</a>
+      <p>© 2025 Tüm Hakları Saklıdır.</p>
+      <div class="flex gap-4 font-bold">
+        <a href="#kayit-isveren" class="text-orange-600 hover:underline">İşveren Kaydı</a>
+        <a href="#kayit-usta" class="text-blue-600 hover:underline">Usta Kaydı</a>
+        <a href="#admin" class="text-amber-500 hover:underline">Admin Paneli</a>
       </div>
     </div>
   </footer>
