@@ -48,7 +48,7 @@ function seed(){
 }
 
 var TEKLIF_UCRETLERI = [200,300,400,500,600,700,800,900,1000,1100,1200,1300,1500,1600,1700,2000,2200,2400,2600,2800,3000,3200,3500,3700,3900];
-var BUYUK_TIPLER = ["villa","rezidans","kÖŞk","kosk","otel","motel","fabrika","okul","hastane","resmi kurum","resmi bina"];
+var BUYUK_TIPLER = ["villa","rezidans","köşk","kosk","otel","motel","fabrika","okul","hastane","resmi kurum","resmi bina"];
 function buyukIsMi(t){ var s = String(t||"").toLowerCase(); for(var i=0;i<BUYUK_TIPLER.length;i++){ if(s.indexOf(BUYUK_TIPLER[i]) >= 0) return true; } return false; }
 function teklifUcreti(job){
   if(!job) return TEKLIF_UCRETLERI[0];
@@ -59,10 +59,6 @@ function teklifUcreti(job){
   if(isNaN(idx) || idx < 0) idx = 0;
   if(idx > TEKLIF_UCRETLERI.length - 1) idx = TEKLIF_UCRETLERI.length - 1;
   return TEKLIF_UCRETLERI[idx];
-}
-function ustaBakiye(){
-  var me = (session && session.role === "usta") ? ustalar.find(function(x){ return x.id === session.userId; }) : null;
-  return me ? (Number(me.kredi) || 0) : 0;
 }
 
 function jobCard(job){
