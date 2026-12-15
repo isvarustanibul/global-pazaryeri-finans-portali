@@ -1,6 +1,12 @@
-/* Global Custom Style Rules for İş Var Ustanı Bul */
+/* Armut.com İlhamlı Yeşil-Beyaz Hizmet Pazaryeri Teması */
 html {
   scroll-behavior: smooth;
+}
+
+:root {
+  --armut-green: #00B259;
+  --armut-green-dark: #00964b;
+  --armut-green-light: #e6f7ef;
 }
 
 ::-webkit-scrollbar {
@@ -13,12 +19,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(234, 88, 12, 0.4);
+  background: #00B259;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 88, 12, 0.7);
+  background: #00964b;
 }
 
 .spa-page {
@@ -36,39 +42,25 @@ html {
   }
 }
 
-/* Card Hover Effects */
+/* Armut Kart & Hover Efektleri */
 .job-card {
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .job-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(234, 88, 12, 0.15);
+  box-shadow: 0 16px 32px -8px rgba(0, 178, 89, 0.18);
 }
 
-.usta-card {
-  transition: all 0.25s ease;
+.category-card {
+  transition: all 0.2s ease;
 }
-.usta-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
-}
-
-/* Live Support Custom Animations & Styles */
-.animate-slide-up {
-  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: #00B259;
+  box-shadow: 0 8px 20px rgba(0, 178, 89, 0.12);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
+/* Live Chat Custom Styling */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
