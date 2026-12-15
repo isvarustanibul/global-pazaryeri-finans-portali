@@ -24,9 +24,22 @@
     /* armut.com benzeri arayuz katmani - marka rengi korunur */
     body { background-color: #f6f7f9; }
     .dark body { background-color: #0b1220; }
-    main .spa-page input:not([type="checkbox"]):not([type="hidden"]), main .spa-page select, main .spa-page textarea { border-radius: 12px !important; }
+    /* armut imzasi: hap seklinde butonlar */
+    main .spa-page button { border-radius: 9999px !important; font-weight: 800; letter-spacing: .01em; }
+    main .spa-page a[class*="bg-orange"], main .spa-page a[class*="rounded-xl"][class*="py-2"], main .spa-page a[class*="rounded-xl"][class*="py-3"] { border-radius: 9999px !important; font-weight: 800; }
+    /* yumusak, havada duran kartlar */
+    main .spa-page .shadow-sm, main .spa-page .shadow-xl { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 34px -26px rgba(15,23,42,.55) !important; }
+    main .spa-page [class*="bg-white"][class*="rounded-2xl"], main .spa-page [class*="bg-white"][class*="rounded-3xl"] { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    main .spa-page [class*="bg-white"][class*="rounded-2xl"]:hover, main .spa-page [class*="bg-white"][class*="rounded-3xl"]:hover { transform: translateY(-2px); border-color: rgba(249,115,22,.35); }
+    /* form alanlari */
+    main .spa-page input:not([type="checkbox"]):not([type="hidden"]), main .spa-page select, main .spa-page textarea { border-radius: 14px !important; }
     main .spa-page input:focus, main .spa-page select:focus, main .spa-page textarea:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,.15); }
-    .armut-page-head { border-radius: 20px; }
+    /* basliklar */
+    main .spa-page h1, main .spa-page h2 { letter-spacing: -.02em; }
+    /* sayfa basligi seridi */
+    .armut-band { border-radius: 20px; }
+    .armut-band .armut-kirinti { font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+    .armut-band .armut-kirinti span { color: #f97316; }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col font-sans">
