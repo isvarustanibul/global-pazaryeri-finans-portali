@@ -285,6 +285,7 @@ function renderAdmin(){
   if(logoutBtn) logoutBtn.classList.remove("hidden");
   if(roleBadge) roleBadge.textContent = adminSession.role === "admin" ? "ADMIN" : (adminSession.role === "mudur" ? "MUDUR" : "YONETIM");
   if(manager) manager.classList.toggle("hidden", adminSession.role === "admin");
+  var mgBtn = byId("mudurGecisBtn"); if(mgBtn) mgBtn.classList.remove("hidden");
   var tb = byId("adminTotalBalanceDisplay"); if(tb) tb.textContent = fmt(balance);
   var jt = byId("adminJobsTable");
   if(jt){
@@ -302,6 +303,75 @@ function renderAdminBanks(){
   }).join("") : '<div class="text-xs text-slate-400">Banka hesabi yok.</div>';
   el.querySelectorAll("[data-delbank]").forEach(function(btn){ btn.onclick = function(){ deleteBank(this.getAttribute("data-delbank")); }; });
 }
+function statKart(label, value, icon, color){
+  return '<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-black uppercase tracking-wider text-slate-400">' + label + '</span><i class="fa-solid ' + icon + ' ' + color + '"></i></div><div class="text-lg font-black mt-2">' + value + '</div></div>';
+}
+function toplamTeklif(){ var s = 0; jobs.forEach(function(j){ s += (j.bids || []).length; }); return s; }
+function teklifUcretGeliri(){ var s = 0; jobs.forEach(function(j){ s += (j.bids || []).length * teklifUcreti(j); }); return s; }
+
+function renderMudurPanel(){
+  var badge = byId("mudurRoleBadge"); if(badge) badge.textContent = adminSession ? adminSession.role : "-";
+  var acik = jobs.filter(function(j){ return j.status === "open"; }).length;
+  var st = byId("mudurStats");
+  if(st) st.innerHTML = statKart("Acik Ilan", acik, "fa-briefcase", "text-orange-500")
+    + statKart("Toplam Teklif", toplamTeklif(), "fa-gavel", "text-blue-500")
+    + statKart("Usta / Firma", ustalar.length, "fa-helmet-safety", "text-emerald-500")
+    + statKart("Teklif Ucreti Geliri", fmt(teklifUcretGeliri()), "fa-receipt", "text-amber-500");
+  var ul = byId("mudurUstaList");
+  if(ul){
+    ul.innerHTML = ustalar.length ? ustalar.map(function(u){
+      return '<div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl"><div><div class="font-bold">' + esc((u.ad || "") + " " + (u.soyad || "")) + '</div><div class="text-[11px] text-slate-500">' + esc(CAT_LABEL[u.uzmanlik] || u.uzmanlik || "-") + ' &middot; ' + esc(u.ilce || u.il || "-") + '</div></div><div class="text-right"><div class="font-black text-emerald-600">' + fmt(u.kredi) + '</div><button data-krediekle="' + esc(u.id) + '" class="mt-1 px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-bold">+1.000 TL</button></div></div>';
+    }).join("") : emptyState("Kayitli usta yok.");
+    ul.querySelectorAll("[data-krediekle]").forEach(function(b){ b.onclick = function(){ ustaKrediEkle(this.getAttribute("data-krediekle"), 1000); }; });
+  }
+  var il = byId("mudurIlanList");
+  if(il){
+    il.innerHTML = jobs.length ? jobs.slice().sort(function(x,y){ return y.createdAt - x.createdAt; }).map(function(j){
+      var n = (j.bids || []).length;
+      return '<div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl"><div><div class="font-bold">' + esc(j.title) + '</div><div class="text-[11px] text-slate-500">' + esc(j.district || "-") + ' &middot; ' + n + '/' + MAKS_TEKLIF + ' teklif &middot; Ucret ' + fmt(teklifUcreti(j)) + '</div></div><button data-mudursil="' + esc(j.id) + '" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[10px] font-bold">Sil</button></div>';
+    }).join("") : emptyState("Ilan yok.");
+    il.querySelectorAll("[data-mudursil]").forEach(function(b){ b.onclick = function(){ deleteJob(this.getAttribute("data-mudursil")); renderMudurPanel(); }; });
+  }
+}
+function ustaKrediEkle(id, miktar){
+  var u = ustalar.find(function(x){ return x.id === id; }); if(!u) return;
+  u.kredi = (Number(u.kredi) || 0) + miktar; save();
+  toast("Bakiye Eklendi", (u.ad || "Usta") + " hesabina " + fmt(miktar) + " eklendi.");
+  renderMudurPanel();
+}
+
+function renderYonetimPanel(){
+  var badge = byId("yonetimRoleBadge"); if(badge) badge.textContent = adminSession ? adminSession.role : "-";
+  var st = byId("yonetimStats");
+  if(st) st.innerHTML = statKart("Komisyon Bakiyesi", fmt(balance), "fa-vault", "text-amber-500")
+    + statKart("Teklif Ucreti Geliri", fmt(teklifUcretGeliri()), "fa-receipt", "text-orange-500")
+    + statKart("Usta / Firma", ustalar.length, "fa-helmet-safety", "text-blue-500")
+    + statKart("Isveren", isverenler.length, "fa-user-tie", "text-emerald-500");
+  var tf = byId("yonetimTarife");
+  if(tf){
+    var h = '<div class="flex flex-wrap gap-2">';
+    TEKLIF_UCRETLERI.forEach(function(u){ h += '<span class="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-600 text-[11px] font-black border border-orange-500/20">' + fmt(u) + '</span>'; });
+    h += '<span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/40 text-amber-700 text-[11px] font-black border border-amber-500/30">Buyuk isler: ' + fmt(5000) + ' sabit</span></div>';
+    h += '<p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-3 leading-relaxed">Villa, rezidans, kosk, yali, otel, motel, fabrika, atolye, okul, kurs ve resmi kurum islerinde sabit ' + fmt(5000) + '. Her ilana en fazla ' + MAKS_TEKLIF + ' usta teklif verebilir.</p>';
+    tf.innerHTML = h;
+  }
+  renderYonetimBanks();
+}
+function renderYonetimBanks(){
+  var el = byId("yonetimBanksList"); if(!el) return;
+  el.innerHTML = banks.length ? banks.map(function(b){
+    return '<div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-lg"><div><span class="font-bold">' + esc(b.bank) + '</span> - ' + esc(b.holder) + '<div class="font-mono text-[10px] text-slate-500">' + esc(b.iban) + '</div></div><button data-yonetsil="' + esc(b.id) + '" class="px-2 py-1 bg-rose-600 text-white rounded-lg text-[10px] font-bold">Sil</button></div>';
+  }).join("") : '<div class="text-xs text-slate-400">Banka hesabi yok.</div>';
+  el.querySelectorAll("[data-yonetsil]").forEach(function(btn){ btn.onclick = function(){ banks = banks.filter(function(x){ return x.id !== this.getAttribute("data-yonetsil"); }.bind(this)); save(); renderYonetimBanks(); renderAdminBanks(); }; });
+}
+function addBankYonetim(e){
+  e.preventDefault();
+  var bank = byId("yBankName").value.trim(), holder = byId("yBankHolder").value.trim(), iban = byId("yBankIban").value.trim();
+  if(!bank || !holder || !iban){ toast("Eksik","Tum alanlari doldurun."); return; }
+  banks.push({ id: uid(), bank: bank, holder: holder, iban: iban }); save();
+  e.target.reset(); renderYonetimBanks(); renderAdminBanks(); toast("Eklendi","Banka hesabi eklendi.");
+}
+
 function deleteJob(id){ jobs = jobs.filter(function(j){ return j.id !== id; }); save(); toast("Ilan Silindi","Ilan kaldirildi."); renderAdmin(); renderHome(); }
 function deleteBank(id){ banks = banks.filter(function(b){ return b.id !== id; }); save(); renderAdminBanks(); }
 
@@ -345,13 +415,14 @@ function submitBidForm(e){
   filterAndRenderJobs(); renderUstaPanel(); renderHome();
 }
 
-var ROUTES = ["anasayfa","kayit-usta","kayit-isveren","giris","ilanlar","ilan-olustur","ustalar","kredi-al","musteri-paneli","usta-paneli","admin"];
+var ROUTES = ["anasayfa","kayit-usta","kayit-isveren","giris","ilanlar","ilan-olustur","ustalar","kredi-al","musteri-paneli","usta-paneli","admin","mudur-paneli","yonetim-paneli"];
 function currentRoute(){ var h = (location.hash || "#anasayfa").replace("#",""); return ROUTES.indexOf(h) >= 0 ? h : "anasayfa"; }
 function guard(r){
   if(r === "usta-paneli" && (!session || session.role !== "usta")){ toast("Giris Gerekli","Usta paneli icin giris yapin."); location.hash = "#giris"; return false; }
   if(r === "musteri-paneli" && (!session || session.role !== "isveren")){ toast("Giris Gerekli","Isveren paneli icin giris yapin."); location.hash = "#giris"; return false; }
   if(r === "kredi-al" && (!session || session.role !== "usta")){ toast("Giris Gerekli","Bakiye yuklemek icin usta girisi yapin."); location.hash = "#giris"; return false; }
   if(r === "ilan-olustur" && (!session || session.role !== "isveren")){ toast("Giris Gerekli","Ilan vermek icin isveren girisi yapin."); location.hash = "#giris"; return false; }
+  if((r === "mudur-paneli" || r === "yonetim-paneli") && !adminSession){ toast("Yetki Gerekli","Bu panele girmek icin yetkili girisi yapin."); location.hash = "#admin"; return false; }
   return true;
 }
 function applyRoute(){
@@ -367,7 +438,34 @@ function applyRoute(){
   else if(r === "musteri-paneli") renderMusteriPanel();
   else if(r === "usta-paneli") renderUstaPanel();
   else if(r === "admin") renderAdmin();
+  else if(r === "mudur-paneli") renderMudurPanel();
+  else if(r === "yonetim-paneli") renderYonetimPanel();
   window.scrollTo(0,0);
+}
+
+var PAGE_META = {
+  "kayit-usta": ["Usta / Firma Kaydi","Profilini olustur, acik islere kapali teklif ver.","fa-helmet-safety"],
+  "kayit-isveren": ["Isveren Kaydi","Ilan ver, ustalardan kapali teklif topla.","fa-user-tie"],
+  "giris": ["Giris Yap","Usta veya isveren hesabinla devam et.","fa-right-to-bracket"],
+  "ilanlar": ["Is Ilanlari","Acik ilanlari incele, teklif ucretini gor, teklif ver.","fa-briefcase"],
+  "ilan-olustur": ["Yeni Ilan Ver","Is detaylarini gir, ilanin aninda yayinlansin.","fa-plus-circle"],
+  "ustalar": ["Uzman Ustalar & Firmalar","Bolgendeki onayli usta ve firmalari incele.","fa-users-gear"],
+  "kredi-al": ["Bakiye Yukle","Teklif ucreti icin IBAN ile bakiye yukle.","fa-building-columns"],
+  "musteri-paneli": ["Isveren Paneli","Ilanlarin ve gelen teklifler.","fa-user-tie"],
+  "usta-paneli": ["Usta Paneli","Tekliflerin, kazanilan isler ve bakiyen.","fa-helmet-safety"]
+};
+function injectPageHeaders(){
+  Object.keys(PAGE_META).forEach(function(r){
+    var sec = byId("route-" + r); if(!sec) return;
+    if(sec.getAttribute("data-head") === "1") return;
+    if(sec.querySelector("h1,h2")) { sec.setAttribute("data-head","1"); return; }
+    var m = PAGE_META[r];
+    var d = document.createElement("div");
+    d.className = "armut-page-head bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 sm:p-6 flex items-center gap-4 shadow-sm";
+    d.innerHTML = '<div class="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-950/40 text-orange-500 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid ' + m[2] + '"></i></div><div><div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Ana Sayfa / ' + m[0] + '</div><h1 class="text-lg sm:text-xl font-black leading-tight">' + m[0] + '</h1><p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">' + m[1] + '</p></div>';
+    sec.insertBefore(d, sec.firstChild);
+    sec.setAttribute("data-head","1");
+  });
 }
 
 function init(){
