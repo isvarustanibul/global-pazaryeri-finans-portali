@@ -47,8 +47,10 @@ function seed(){
   save();
 }
 
-var TEKLIF_UCRETLERI = [200,300,400,500,600,700,800,900,1000,1100,1200,1300,1500,1600,1700,2000,2200,2400,2600,2800,3000,3200,3500,3700,3900];
-var BUYUK_TIPLER = ["villa","rezidans","köşk","kosk","otel","motel","fabrika","okul","hastane","resmi kurum","resmi bina"];
+var TEKLIF_UCRETLERI = [200,300,400,500,600,700,800,900,1000,1250,1400,1500,1700,1950,2150];
+var BUYUK_TIPLER = ["villa","rezidans","köşk","kosk","yalı","yali","otel","motel","fabrika","atölye","atolye","okul","kurs","resmi kurum"];
+var MAKS_TEKLIF = 50;
+var MIN_TEKLIF = 25;
 function buyukIsMi(t){ var s = String(t||"").toLowerCase(); for(var i=0;i<BUYUK_TIPLER.length;i++){ if(s.indexOf(BUYUK_TIPLER[i]) >= 0) return true; } return false; }
 function teklifUcreti(job){
   if(!job) return TEKLIF_UCRETLERI[0];
@@ -65,10 +67,14 @@ function jobCard(job){
   var canBid = session && session.role === "usta";
   var badge = '<span class="px-2 py-0.5 rounded-lg bg-orange-100 dark:bg-orange-950/50 text-orange-600 text-[10px] font-black uppercase">' + esc(CAT_LABEL[job.category] || job.category || "Hizmet") + '</span>';
   var meta = '<span class="text-[10px] text-slate-400 font-bold">' + esc(job.buildingType || "") + (job.m2 ? " - " + esc(job.m2) + " m2" : "") + '</span>';
+  var ucret = teklifUcreti(job);
+  var teklifSayisi = (job.bids || []).length;
+  var ucretEtiketi = '<span class="px-3 flex items-center rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 text-xs font-black border border-amber-500/30 whitespace-nowrap">' + fmt(ucret) + '</span>';
   var action;
   if(job.status === "assigned"){ action = '<div class="text-center text-[11px] font-bold text-slate-400 py-2">Teklif sureci kapandi</div>'; }
-  else if(canBid){ action = '<button data-bid="' + esc(job.id) + '" class="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-gavel"></i> Teklif Ver</button>'; }
-  else { action = '<a href="#kayit-usta" class="w-full py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 rounded-xl text-xs font-bold text-center block">Teklif icin Usta Kaydi</a>'; }
+  else if(teklifSayisi >= MAKS_TEKLIF){ action = '<div class="text-center text-[11px] font-bold text-slate-400 py-2">Teklif kontenjani doldu (' + MAKS_TEKLIF + '/' + MAKS_TEKLIF + ')</div>'; }
+  else if(canBid){ action = '<div class="flex items-stretch gap-2"><button data-bid="' + esc(job.id) + '" class="flex-1 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-gavel"></i> Teklif Ver</button>' + ucretEtiketi + '</div>'; }
+  else { action = '<div class="flex items-stretch gap-2"><a href="#kayit-usta" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 rounded-xl text-xs font-bold text-center">Teklif icin Usta Kaydi</a>' + ucretEtiketi + '</div>'; }
   return '<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-3">'
     + '<div class="flex justify-between items-start gap-2">' + badge + meta + '</div>'
     + '<h3 class="font-black text-base leading-snug">' + esc(job.title) + '</h3>'
@@ -76,7 +82,8 @@ function jobCard(job){
     + '<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">'
     + '<span class="text-xs font-bold text-slate-500 flex items-center gap-1"><i class="fa-solid fa-location-dot text-orange-500"></i> ' + esc(job.district || "-") + '</span>'
     + '<span class="text-sm font-black text-emerald-600">' + fmt(job.budget) + '</span></div>'
-    + '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span><i class="fa-solid fa-receipt text-orange-500"></i> Teklif Ucreti</span><span class="text-orange-600">' + fmt(teklifUcreti(job)) + '</span></div>'
+    + '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span><i class="fa-solid fa-receipt text-orange-500"></i> Teklif Ucreti</span><span class="text-orange-600">' + fmt(ucret) + '</span></div>'
+    + '<div class="flex items-center justify-between text-[10px] font-bold text-slate-400"><span><i class="fa-solid fa-users"></i> Teklif: ' + teklifSayisi + ' / ' + MAKS_TEKLIF + '</span><span>Hedef: min ' + MIN_TEKLIF + ' teklif</span></div>'
     + action + '</div>';
 }
 
@@ -97,7 +104,7 @@ function renderHome(){
     var cats = [ ["tamirat","Komple Tadilat","fa-hammer"], ["boya","Boya & Badana","fa-paint-roller"], ["tesisat","Su & Isitma","fa-faucet-drip"], ["elektrik","Elektrik","fa-bolt"], ["nakliyat","Nakliyat","fa-truck-fast"], ["diger","Peyzaj & Zemin","fa-tree"] ];
     var h = "";
     for(var i=0;i<cats.length;i++){
-      h += '<button data-cat="' + cats[i][0] + '" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-orange-400 hover:shadow-md transition-all flex flex-col items-center gap-2 text-center"><i class="fa-solid ' + cats[i][2] + ' text-2xl text-orange-500"></i><span class="text-[11px] font-black leading-tight">' + cats[i][1] + '</span></button>';
+      h += '<button data-cat="' + cats[i][0] + '" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-orange-400 hover:shadow-md transition-all flex flex-col items-center gap-2.5 text-center"><span class="w-12 h-12 rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-500 flex items-center justify-center"><i class="fa-solid ' + cats[i][2] + ' text-lg"></i></span><span class="text-[11px] font-black leading-tight">' + cats[i][1] + '</span></button>';
     }
     catEl.innerHTML = h;
     catEl.querySelectorAll("[data-cat]").forEach(function(btn){ btn.onclick = function(){ filterCategory(this.getAttribute("data-cat")); }; });
@@ -325,6 +332,9 @@ function submitBidForm(e){
   if(!j){ toast("Hata","Ilan bulunamadi."); closeBidModal(); return; }
   var amount = Number(byId("bidAmount").value) || 0; var msg = byId("bidMessage").value.trim();
   if(amount < 1000){ toast("Gecersiz Tutar","Teklif en az 1.000 TL olmali."); return; }
+  j.bids = j.bids || [];
+  if(j.bids.length >= MAKS_TEKLIF){ closeBidModal(); toast("Kontenjan Doldu","Bu ilana en fazla " + MAKS_TEKLIF + " usta teklif verebilir."); return; }
+  if(j.bids.some(function(b){ return b.ustaId === (me && me.id); })){ closeBidModal(); toast("Teklif Verildi","Bu ilana zaten teklif verdiniz."); return; }
   var ucret = teklifUcreti(j);
   if(!me){ toast("Giris Gerekli","Teklif vermek icin usta olarak giris yapin."); closeBidModal(); location.hash = "#giris"; return; }
   if((Number(me.kredi) || 0) < ucret){ closeBidModal(); toast("Bakiye Yetersiz","Bu ilanin teklif ucreti " + fmt(ucret) + ". Banka hesabina yonlendiriliyorsunuz."); location.hash = "#kredi-al"; return; }
