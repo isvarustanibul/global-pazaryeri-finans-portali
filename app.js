@@ -475,6 +475,7 @@ function init(){
   var tb = byId("themeToggleBtn"); if(tb){ tb.onclick = function(){ var dark = document.documentElement.classList.toggle("dark"); set(LS.theme, dark ? "dark" : "light"); }; }
   seed();
   renderNavAuthArea();
+  injectPageHeaders();
   window.addEventListener("hashchange", applyRoute);
   applyRoute();
 }
