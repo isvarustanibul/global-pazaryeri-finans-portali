@@ -20,6 +20,14 @@
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <style id="armutTema">
+    /* armut.com benzeri arayuz katmani - marka rengi korunur */
+    body { background-color: #f6f7f9; }
+    .dark body { background-color: #0b1220; }
+    main .spa-page input:not([type="checkbox"]):not([type="hidden"]), main .spa-page select, main .spa-page textarea { border-radius: 12px !important; }
+    main .spa-page input:focus, main .spa-page select:focus, main .spa-page textarea:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,.15); }
+    .armut-page-head { border-radius: 20px; }
+  </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col font-sans">
 
@@ -605,9 +613,14 @@
             Giriş Seviyesi: <span id="currentRoleBadge" class="font-extrabold text-amber-400 uppercase">Giriş Yapılmadı</span>
           </p>
         </div>
-        <button id="adminLogoutBtn" onclick="adminLogout()" class="hidden px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-all">
-          Yetkili Çıkışı
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button id="mudurGecisBtn" onclick="location.hash='#mudur-paneli'" class="hidden px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all">
+            <i class="fa-solid fa-user-tie"></i> Müdür Paneline Geç
+          </button>
+          <button id="adminLogoutBtn" onclick="adminLogout()" class="hidden px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-all">
+            Yetkili Çıkışı
+          </button>
+        </div>
       </div>
 
       <!-- Giriş Formu -->
@@ -669,6 +682,74 @@
           <div id="adminBankAccountsList" class="space-y-2 text-xs pt-2 border-t border-slate-200 dark:border-slate-700">
             <!-- JS doldurur -->
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA 12: MÜDÜR PANELİ -->
+    <section id="route-mudur-paneli" class="spa-page space-y-6 hidden">
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-black">Müdür Paneli</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">İlan dağıtımı, usta havuzu ve teklif takibi · Yetki: <span id="mudurRoleBadge" class="text-indigo-600 font-black uppercase">-</span></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#admin" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">Admin Paneli</a>
+          <button onclick="location.hash='#yonetim-paneli'" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-2">
+            Yönetim Paneline Geç <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mudurStats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-blue-500"></i> Usta Havuzu & Teklif Bakiyeleri</h3>
+          <div id="mudurUstaList" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-list-check text-orange-500"></i> İlan & Teklif Takibi</h3>
+          <div id="mudurIlanList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA 13: YÖNETİM PANELİ -->
+    <section id="route-yonetim-paneli" class="spa-page space-y-6 hidden">
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-amber-500/30 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl shadow-md">
+            <i class="fa-solid fa-sitemap"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-black">Yönetim Paneli</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Gelir, tarife ve banka hesapları yönetimi · Yetki: <span id="yonetimRoleBadge" class="text-amber-600 font-black uppercase">-</span></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#mudur-paneli" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Müdür Paneli</a>
+          <a href="#admin" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">Admin Paneli</a>
+        </div>
+      </div>
+      <div id="yonetimStats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-receipt text-orange-500"></i> Teklif Ücret Tarifesi</h3>
+          <div id="yonetimTarife"></div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-building-columns text-emerald-500"></i> Banka / IBAN Hesapları</h3>
+          <form onsubmit="addBankYonetim(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="yBankName" required placeholder="Banka Adı" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-bold">
+            <input type="text" id="yBankHolder" required placeholder="Alıcı Unvanı" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-bold">
+            <input type="text" id="yBankIban" required placeholder="TR00 0000 0000 0000 0000 00" class="px-3 py-2 text-xs rounded-xl border dark:bg-slate-900 border-slate-300 dark:border-slate-600 font-mono">
+            <button type="submit" class="sm:col-span-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs">Banka Hesabı Ekle</button>
+          </form>
+          <div id="yonetimBanksList" class="space-y-2 text-xs pt-2 border-t border-slate-200 dark:border-slate-700"></div>
         </div>
       </div>
     </section>
