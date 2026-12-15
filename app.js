@@ -458,16 +458,17 @@ function injectPageHeaders(){
   Object.keys(PAGE_META).forEach(function(r){
     var sec = byId("route-" + r); if(!sec) return;
     if(sec.getAttribute("data-head") === "1") return;
-    if(sec.querySelector("h1,h2")) { sec.setAttribute("data-head","1"); return; }
     var m = PAGE_META[r];
     var d = document.createElement("div");
-    d.className = "armut-page-head bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 sm:p-6 flex items-center gap-4 shadow-sm";
-    d.innerHTML = '<div class="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-950/40 text-orange-500 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid ' + m[2] + '"></i></div><div><div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Ana Sayfa / ' + m[0] + '</div><h1 class="text-lg sm:text-xl font-black leading-tight">' + m[0] + '</h1><p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">' + m[1] + '</p></div>';
+    d.className = "armut-band bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 sm:px-6 py-4 flex items-center gap-4 shadow-sm";
+    d.innerHTML = '<div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0 shadow-md"><i class="fa-solid ' + m[2] + '"></i></div>'
+      + '<div class="min-w-0"><div class="armut-kirinti">Ana Sayfa <span>/</span> ' + m[0] + '</div>'
+      + '<h1 class="text-lg sm:text-2xl font-black leading-tight mt-0.5 truncate">' + m[0] + '</h1>'
+      + '<p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold truncate">' + m[1] + '</p></div>';
     sec.insertBefore(d, sec.firstChild);
     sec.setAttribute("data-head","1");
   });
 }
-
 function init(){
   var theme = get(LS.theme, "light");
   if(theme === "dark") document.documentElement.classList.add("dark"); else document.documentElement.classList.remove("dark");
