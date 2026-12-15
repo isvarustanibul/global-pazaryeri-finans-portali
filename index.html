@@ -100,50 +100,57 @@
     <!-- ROTA 1: ANASAYFA -->
     <section id="route-anasayfa" class="spa-page space-y-12">
       <!-- Hero Alanı -->
-      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 text-white p-8 sm:p-14 shadow-2xl border border-orange-500/20">
-        <div class="relative z-10 max-w-3xl space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 backdrop-blur rounded-full text-xs font-extrabold uppercase tracking-wider text-orange-300">
-            <i class="fa-solid fa-handshake-angle text-amber-400"></i> İşveren İlan Verir, Uzman Ustalar & Firmalar Kapalı Teklif Sunar
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 text-white px-6 py-12 sm:px-14 sm:py-16 shadow-2xl border border-orange-500/20 text-center">
+        <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 backdrop-blur rounded-full text-[11px] font-extrabold uppercase tracking-wider text-orange-300">
+            <i class="fa-solid fa-handshake-angle text-amber-400"></i> Usta & İşveren Teklif Platformu
           </div>
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white">
-            Usta mısınız Yoksa İşveren mi? Hemen Kaydolun, Fiyat Teklifi Alın veya Verin!
+            Hizmetini bul, <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">ustanı seç</span>
           </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Ev, villa, otel, fabrika ve tüm mimari tadilat projelerinde en iyi ustalarla buluşun. <b class="text-amber-400">Kayıtlı İşveren</b> olarak ilan yayınlayın veya <b class="text-amber-400">Usta / Firma</b> olarak hemen teklif verin.
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            Tadilat, boya, tesisat, elektrik ve tüm mimari projelerde uzman ustalardan kapalı teklif alın. İlan verin, en iyi fiyatı seçin.
           </p>
-          <!-- Hızlı Kayıt Yönlendirme Kartları -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <a href="#kayit-isveren" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-4 transition-all group cursor-pointer">
-              <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-user-tie"></i>
-              </div>
+
+          <!-- Arama Kartı -->
+          <div class="bg-white dark:bg-slate-800 p-2.5 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
+            <div class="flex-1 flex items-center bg-slate-100 dark:bg-slate-900 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-100">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>
+              <input type="text" id="homeSearchInput" placeholder="Hizmet veya ilçe ara (Örn: Kadıköy Villa, Boya)" class="w-full bg-transparent border-none text-sm focus:outline-none placeholder-slate-400">
+            </div>
+            <button onclick="handleHomeSearch()" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-extrabold rounded-xl transition-all shadow-md flex items-center justify-center gap-2 whitespace-nowrap">
+              <i class="fa-solid fa-magnifying-glass"></i> Hizmet Ara
+            </button>
+          </div>
+
+          <!-- Popüler Aramalar -->
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold">
+            <span class="text-slate-400 uppercase tracking-wider">Popüler:</span>
+            <button onclick="document.getElementById('homeSearchInput').value='Villa';handleHomeSearch()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Villa</button>
+            <button onclick="document.getElementById('homeSearchInput').value='Boya';handleHomeSearch()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Boya & Badana</button>
+            <button onclick="document.getElementById('homeSearchInput').value='Tesisat';handleHomeSearch()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Tesisat</button>
+            <button onclick="document.getElementById('homeSearchInput').value='Elektrik';handleHomeSearch()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Elektrik</button>
+            <button onclick="document.getElementById('homeSearchInput').value='Tadilat';handleHomeSearch()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Komple Tadilat</button>
+          </div>
+
+          <!-- Kayıt Yönlendirme -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-2xl mx-auto">
+            <a href="#kayit-isveren" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-3 transition-all text-left">
+              <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
               <div>
-                <h3 class="font-black text-base text-white">İşveren Kaydı Oluştur</h3>
-                <p class="text-xs text-slate-300 mt-0.5">Tadilat / hizmet ilanı verin, ustaların tekliflerini toplayın.</p>
+                <h3 class="font-black text-sm text-white">İşveren Kaydı</h3>
+                <p class="text-[11px] text-slate-300">İlan ver, teklifleri topla</p>
               </div>
             </a>
-            <a href="#kayit-usta" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-4 transition-all group cursor-pointer">
-              <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-helmet-safety"></i>
-              </div>
+            <a href="#kayit-usta" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 flex items-center gap-3 transition-all text-left">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-helmet-safety"></i></div>
               <div>
-                <h3 class="font-black text-base text-white">Usta / Firma Teklif Kaydı</h3>
-                <p class="text-xs text-slate-300 mt-0.5">Hemen profilinizi oluşturun, açık iş ilanlarına teklif verin.</p>
+                <h3 class="font-black text-sm text-white">Usta / Firma Kaydı</h3>
+                <p class="text-[11px] text-slate-300">Profilini aç, teklif ver</p>
               </div>
             </a>
           </div>
         </div>
-      </div>
-
-      <!-- Arama Bandı -->
-      <div class="flex flex-col sm:flex-row gap-2 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="flex-1 flex items-center bg-slate-100 dark:bg-slate-900 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-100">
-          <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>
-          <input type="text" id="homeSearchInput" placeholder="İlçe veya hizmet kategorisi arayın (Örn: Kadıköy Villa, Boya, Tesisat...)" class="w-full bg-transparent border-none text-sm focus:outline-none placeholder-slate-400">
-        </div>
-        <button onclick="handleHomeSearch()" class="px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 whitespace-nowrap">
-          İlanlarda Ara <i class="fa-solid fa-arrow-right"></i>
-        </button>
       </div>
 
       <!-- Kategoriler -->
@@ -158,6 +165,34 @@
         </div>
         <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
           <!-- JS doldurur -->
+        </div>
+      </div>
+
+      <!-- NASIL ÇALIŞIR -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 class="text-xl font-black flex items-center justify-center gap-2"><i class="fa-solid fa-route text-orange-500"></i> Nasıl Çalışır?</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">3 adımda ustanı bul, teklifini al</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center text-lg font-black mx-auto">1</div>
+            <h3 class="font-black text-sm">İlan Ver</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold leading-snug">İşini ve metrekareni yaz, ilanın anında yayınlansın.</p>
+          </div>
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center text-lg font-black mx-auto">2</div>
+            <h3 class="font-black text-sm">Teklif Al</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold leading-snug">Her ilana en az 25, en fazla 50 usta kapalı teklif verir.</p>
+          </div>
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center text-lg font-black mx-auto">3</div>
+            <h3 class="font-black text-sm">Ustanı Seç</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold leading-snug">Teklifleri karşılaştır, en uygun ustayı onayla.</p>
+          </div>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-950/30 border border-orange-500/20 rounded-2xl p-3.5 text-center text-[11px] font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
+          <i class="fa-solid fa-circle-info text-orange-500"></i> Teklif ücreti 200 ₺'den başlar, metrekare büyüdükçe 300, 400 … 2.150 ₺'ye kadar çıkar. Villa, rezidans, köşk, yalı, otel, motel, fabrika, atölye, okul, kurs ve resmi kurum işlerinde <b class="text-orange-600">sabit 5.000 ₺</b>'dir.
         </div>
       </div>
 
