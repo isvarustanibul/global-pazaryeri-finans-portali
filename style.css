@@ -1,12 +1,13 @@
-/* Armut.com İlhamlı Yeşil-Beyaz Hizmet Pazaryeri Teması */
+/* İş Var Ustanı Bul Yeşil (#2BB673) Temalı Hizmet Pazaryeri Stilleri */
 html {
   scroll-behavior: smooth;
 }
 
 :root {
-  --armut-green: #00B259;
-  --armut-green-dark: #00964b;
-  --armut-green-light: #e6f7ef;
+  --armut-green: #2BB673;
+  --armut-green-dark: #21965D;
+  --armut-green-light: #E6F7EF;
+  --armut-green-hover: #24a164;
 }
 
 ::-webkit-scrollbar {
@@ -19,16 +20,16 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00B259;
+  background: #2BB673;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00964b;
+  background: #21965D;
 }
 
 .spa-page {
-  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
@@ -42,29 +43,46 @@ html {
   }
 }
 
-/* Armut Kart & Hover Efektleri */
-.job-card {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.job-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(0, 178, 89, 0.18);
-}
-
-.category-card {
+/* Genel Butonlar ve Kartlar */
+.btn-armut {
+  background-color: #2BB673;
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 9999px !important;
   transition: all 0.2s ease;
 }
-.category-card:hover {
-  transform: translateY(-3px);
-  border-color: #00B259;
-  box-shadow: 0 8px 20px rgba(0, 178, 89, 0.12);
+.btn-armut:hover {
+  background-color: #21965D;
+  box-shadow: 0 10px 20px -5px rgba(43, 182, 115, 0.4);
 }
 
-/* Live Chat Custom Styling */
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
+.armut-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.dark .armut-card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+.armut-card:hover {
+  transform: translateY(-3px);
+  border-color: #2BB673;
+  box-shadow: 0 16px 32px -10px rgba(43, 182, 115, 0.2);
+}
+
+/* Hero Arama Kutusu */
+.hero-search-shadow {
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+}
+
+.category-badge {
+  background-color: #E6F7EF;
+  color: #21965D;
+  font-weight: 800;
+}
+.dark .category-badge {
+  background-color: rgba(43, 182, 115, 0.15);
+  color: #6ee7b7;
 }
