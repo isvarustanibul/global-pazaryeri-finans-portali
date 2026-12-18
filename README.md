@@ -1,2 +1,2 @@
-# global-pazaryeri-finans-portali
-KodAsistani ile yayınlandı
+# is-var-ustani-bul
+İş Var Ustanı Bul - Hizmet ve Teklif Pazaryeri Portalı
