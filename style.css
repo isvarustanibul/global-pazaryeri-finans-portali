@@ -1,4 +1,4 @@
-/* İş Var Ustanı Bul Yeşil (#2BB673) Temalı Hizmet Pazaryeri Stilleri */
+/* İş Var Ustanı Bul Yeşil (#2BB673) Temalı Hizmet & İş Reklamı Portalı Stilleri */
 html {
   scroll-behavior: smooth;
 }
@@ -89,7 +89,7 @@ html {
   color: #6ee7b7;
 }
 
-/* Ultra İnşaat Dekorasyon Lüks Altın Stilleri */
+/* Lüks Altın Stilleri (VIP Reklamlar İçin) */
 .gold-gradient-bg {
   background: linear-gradient(135deg, #090d16 0%, #171d2c 40%, #000000 100%);
   border: 2px solid #D4AF37;
