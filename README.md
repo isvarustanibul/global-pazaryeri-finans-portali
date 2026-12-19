@@ -1,2 +1,2 @@
-# is-var-ustani-bul
-İş Var Ustanı Bul - Hizmet ve Teklif Pazaryeri Portalı
+# İş Var Ustanı Bul
+İş Var Ustanı Bul - İstanbul, Bursa ve Tüm Şehirler Hizmet & Teklif Pazaryeri Portalı
