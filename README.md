@@ -1,2 +1,2 @@
 # İş Var Ustanı Bul
-İş Var Ustanı Bul - İstanbul, Bursa ve Tüm Şehirler Hizmet & Teklif Pazaryeri Portalı
+İş Var Ustanı Bul - Armut.com Yeşil Konseptli 81 İl ve Tüm İlçeler Reklam & Hizmet Pazaryeri Portalı
